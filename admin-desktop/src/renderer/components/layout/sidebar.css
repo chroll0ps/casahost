@@ -1,0 +1,61 @@
+.shared-navigation { transition: width 180ms ease, transform 180ms ease; }
+.shared-navigation-trigger, .shared-navigation-scrim, .shared-navigation__close { display: none; }
+
+@media (max-width: 900px) {
+  .shared-navigation-trigger {
+    position: fixed;
+    z-index: 45;
+    top: 14px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e1e4e8;
+    border-radius: 8px;
+    color: #33373e;
+    background: #fff;
+    box-shadow: 0 4px 14px rgba(23,25,29,.08);
+  }
+  .shared-navigation-trigger:focus-visible, .shared-navigation__close:focus-visible { outline: none; box-shadow: var(--ch-focus); }
+  .shared-navigation-scrim {
+    position: fixed;
+    z-index: 38;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(23,25,29,.3);
+  }
+  .shared-navigation {
+    width: min(230px, calc(100vw - 48px)) !important;
+    transform: translateX(-102%);
+    box-shadow: 18px 0 42px rgba(23,25,29,.16);
+    visibility: hidden;
+    transition: transform 180ms ease, visibility 0s linear 180ms;
+  }
+  .shared-navigation--open {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 180ms ease, visibility 0s;
+  }
+  .shared-navigation__brand { justify-content: flex-start !important; padding: 0 15px !important; }
+  .shared-navigation__close {
+    width: 30px;
+    height: 30px;
+    margin-left: auto;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 7px;
+    color: #626873;
+    background: transparent;
+  }
+  .shared-navigation__close:hover { background: #f3f4f6; }
+  .shared-navigation .casahost-sidebar__nav a { justify-content: flex-start !important; gap: 10px !important; padding: 0 10px !important; }
+  .shared-navigation .casahost-sidebar__nav a span { display: inline !important; }
+  .shared-navigation__collapse { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shared-navigation { transition: none; }
+}

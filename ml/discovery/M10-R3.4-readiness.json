@@ -1,0 +1,31 @@
+{
+  "phase": "M10-R3.4",
+  "validation_mode": "OWNER_BEHAVIOR_VALIDATION",
+  "status": "INSUFFICIENT_OWNER_BEHAVIOR_DATA",
+  "reason": "EXPLICIT_BOUNDED_HUMAN_APPROVAL_REQUIRED",
+  "production_ready": false,
+  "ready_for_model_v1_offline": false,
+  "raw_runtime_counts": {
+    "device_commands": 1985,
+    "direct_manual_lineage_candidates": 1721,
+    "successful_direct_manual_lineage_candidates": 1535,
+    "scene_executions": 143,
+    "schedule_runs": 16,
+    "rule_executions": 61,
+    "device_state_history": 31,
+    "sensor_telemetry_history": 5,
+    "properties": 1,
+    "devices": 4,
+    "distinct_active_days_utc": 21
+  },
+  "review_groups": 4,
+  "approved_scopes": 0,
+  "admitted_behavioral_events": 0,
+  "candidate_count": 0,
+  "chronological_holdout_available": false,
+  "manifest_version": "owner-behavior-validation-v2",
+  "manifest_sha256": "47948493f0ba1c610a8be3082ce9684cb90ec283ef224c69e22bcb7bfbab688e",
+  "snapshot_content_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "dataset_policy": "NON_PRODUCTION_OWNER_ATTESTED_SIMULATOR_TARGETED_DEVELOPMENT_HISTORICAL_BEHAVIOR_OFFLINE_RESEARCH_ONLY",
+  "generated_at_utc": "2026-09-15T11:57:47Z"
+}

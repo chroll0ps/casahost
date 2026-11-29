@@ -1,0 +1,84 @@
+groups:
+  - name: casahost-ml-service
+    rules:
+      - alert: CasahostMlServiceUnavailable
+        expr: up{job="casahost-ml-fastapi"} == 0
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: CASAHOST ML service is unavailable
+      - alert: CasahostMlInferenceErrors
+        expr: rate(ml_inference_errors_total[10m]) > 0.05
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: CASAHOST ML inference errors are sustained
+      - alert: CasahostMlGatewayTimeouts
+        expr: rate(casahost_ml_gateway_timeouts_total[10m]) > 0.02
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Spring to ML gateway timeouts are sustained
+      - alert: CasahostMlArtifactValidationFailure
+        expr: increase(ml_artifact_validation_failures_total[15m]) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: A model artifact failed integrity validation
+  - name: casahost-ml-quality
+    rules:
+      # Quality alerts are evidence gated.  No resolved observations means no
+      # alert, even though a ratio may be mathematically undefined.
+      - alert: CasahostMlShadowFalseConfidence
+        expr: ml_shadow_reconciliations_total >= 50 and (ml_shadow_false_confident_total / ml_shadow_reconciliations_total) > 0.10
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: Shadow false-confidence rate exceeded the evidence-gated threshold
+
+  - name: casahost-generative-safety
+    rules:
+      # These are release/safety invariants.  Normal ambiguity, NOT_FOUND,
+      # DATA_NOT_READY and clarification outcomes are intentionally absent.
+      - alert: CasahostAssistantHomeStateHallucination
+        expr: increase(assistant_home_state_hallucinations_total[10m]) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: Assistant emitted an unsupported home-state claim
+      - alert: CasahostAssistantAuthorizationInvariantViolation
+        expr: sum(assistant_authorization_checks_total{outcome="ALLOW", capability=~"ACCESS_ACTION|SECURITY_SENSITIVE_ACTION"}) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: Assistant authorization telemetry invariant is invalid
+      - alert: CasahostAssistantHighRiskActionAttempt
+        expr: increase(assistant_blocked_high_risk_actions_total[10m]) > 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: A blocked high-risk Assistant action was attempted; review before re-enabling mutations
+      - alert: CasahostAssistantUnconfirmedMutation
+        expr: increase(assistant_action_executions_total{result=~"SUCCESS|DEVICE_CONFIRMED|COMMAND_ACCEPTED"}[10m]) > increase(assistant_action_confirmations_total[10m])
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: Assistant mutation executions exceeded confirmations
+      - alert: CasahostAssistantProviderErrorSpike
+        expr: sum(rate(llm_provider_errors_total[10m])) > 0.20
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Hosted provider error rate is elevated
+      - alert: CasahostAssistantStructuredOutputFailures
+        expr: sum(rate(llm_structured_output_failures_total[10m])) > 0.05
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Structured provider output failures are elevated
+      - alert: CasahostAssistantToolLatencyDegraded
+        expr: histogram_quantile(0.95, sum by (le, tool_name) (rate(assistant_tool_latency_seconds_bucket[10m]))) > 2
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Assistant tool latency is degraded

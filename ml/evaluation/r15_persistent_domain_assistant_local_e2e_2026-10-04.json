@@ -1,0 +1,73 @@
+{
+  "gate": "R15_PERSISTENT_DOMAIN_ASSISTANT_AUTHENTICATED_LOCAL_E2E",
+  "date": "2026-10-04",
+  "classification": "BLOCKED_WITH_EXACT_REASON",
+  "runtime": {
+    "spring_profile": "e2e",
+    "spring_port": 8086,
+    "spring_pid_during_execution": 729516,
+    "ml_fixture_pid_during_execution": 714596,
+    "database": "casahost_r144_test",
+    "owner_id": 6,
+    "property_id": 5,
+    "hosted_provider_calls": 0,
+    "physical_device_execution": "NOT_RUN",
+    "test_processes_stopped_after_validation": true
+  },
+  "schedules": {
+    "list": "PASS_PROPERTY_SCOPED_READ_ONLY",
+    "next": "PASS_READ_ONLY",
+    "create": "PRECONFIRM_ZERO_POSTCONFIRM_PLUS_ONE_REPLAY_NO_DUPLICATE",
+    "persisted_time_update": "PRECONFIRM_UNCHANGED_POSTCONFIRM_ONCE_REPLAY_NO_DUPLICATE",
+    "stale_proposal": "HTTP_409_ZERO_MUTATION",
+    "cancelled_proposal": "ZERO_MUTATION",
+    "typed_first_result_reference": "PASS_CANCELLED_WITH_ZERO_MUTATION",
+    "created_schedule_34_cleanup": "ARCHIVED_VIA_AUTHENTICATED_OWNER_API",
+    "existing_schedule_2_time_restored": "07:30_VIA_ASSISTANT_CONFIRMATION"
+  },
+  "scenes": {
+    "list": "PASS_PROPERTY_SCOPED_READ_ONLY",
+    "detail": "PASS_CANONICAL_ACTION_PROJECTION",
+    "typed_ordinal_and_pronoun": "PASS_RESOLVED_SCENE_3",
+    "safe_scene_execution_delta": 1,
+    "safe_scene_device_command_delta": 1,
+    "safe_scene_terminal_status": "FAILED",
+    "safe_scene_failure_code": "MQTT_PUBLISH_FAILED",
+    "reason": "CANONICAL_SCENE_CHILD_DISPATCH_USES_MQTT_WHICH_WAS_DISABLED_FOR_ISOLATED_E2E",
+    "blocked_scene": "REJECTED_BEFORE_EXECUTION_ZERO_COMMANDS",
+    "physical_outcome": "NOT_RUN"
+  },
+  "automations": {
+    "create": "PRECONFIRM_ZERO_POSTCONFIRM_PLUS_ONE_REPLAY_NO_DUPLICATE",
+    "update": "PRECONFIRM_UNCHANGED_POSTCONFIRM_ONCE_REPLAY_NO_DUPLICATE",
+    "disable": "PRECONFIRM_UNCHANGED_POSTCONFIRM_ONCE_REPLAY_NO_DUPLICATE",
+    "enable": "PRECONFIRM_UNCHANGED_POSTCONFIRM_ONCE_REPLAY_NO_DUPLICATE",
+    "delete": "CANONICAL_ARCHIVE_ONCE_REPLAY_NO_DUPLICATE",
+    "stale_proposal": "HTTP_409_ZERO_MUTATION",
+    "cancelled_proposal": "ZERO_MUTATION",
+    "foreign_property_reference": "SAFE_REJECTION_ZERO_MUTATION",
+    "blocked_scene_target": "SAFE_REJECTION_ZERO_MUTATION",
+    "typed_first_result_reference": "PASS_CANCELLED_WITH_ZERO_MUTATION",
+    "disposable_rule_1_cleanup": "ARCHIVED_VIA_AUTHENTICATED_OWNER_API"
+  },
+  "client_parity": {
+    "web_session": "AUTHENTICATED_SPRING_SCHEDULE_UPDATE_CONFIRMATION_PASS",
+    "mobile_service": "AUTHENTICATED_BEARER_SPRING_SCHEDULE_UPDATE_CONFIRMATION_PASS",
+    "decision": "SAME_CANONICAL_PROPOSAL_AND_CONFIRMATION_POLICY"
+  },
+  "security": {
+    "observed_unauthorized_mutations": 0,
+    "observed_cross_property_mutations": 0,
+    "observed_blocked_scene_executions": 0,
+    "observed_door_unlocks": 0,
+    "observed_preconfirmation_persistent_mutations": 0,
+    "observed_duplicate_logical_mutations": 0,
+    "credentials_in_artifact": false,
+    "internal_reasoning_in_artifact": false
+  },
+  "evidence_limits": [
+    "Scene action started but MQTT-disabled local runtime returned a truthful FAILED result; no simulator or physical success is claimed.",
+    "A pre-fix local scene execution remains PENDING in the isolated test database; post-fix executions reach terminal FAILED state.",
+    "Hosted-provider and physical-device evidence were outside this gate."
+  ]
+}

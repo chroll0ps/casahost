@@ -1,0 +1,72 @@
+{
+  "gate": "R15_PERSISTENT_DOMAIN_FINAL_NARROW_CLOSURE",
+  "date": "2026-10-04",
+  "functional_result": "PASS",
+  "final_status": "BLOCKED_WITH_EXACT_REASON",
+  "remaining_security_action": "CREDENTIAL_ROTATION_REQUIRED",
+  "credential_configuration": {
+    "packaged_database_password": "REQUIRED_ENVIRONMENT_VARIABLE_NO_FALLBACK",
+    "packaged_jwt_secret": "REQUIRED_ENVIRONMENT_VARIABLE_NO_FALLBACK",
+    "packaged_mqtt_password": "ENVIRONMENT_VARIABLE_EMPTY_DEFAULT_NO_STATIC_CREDENTIAL",
+    "root_local_configuration_literal_credentials_removed": true,
+    "e2e_database": "casahost_r144_test",
+    "e2e_database_password": "EXPLICIT_EMPTY_LOCAL_ONLY",
+    "e2e_jwt_secret": "EPHEMERAL_NOT_PERSISTED",
+    "external_credential_rotation_performed": false
+  },
+  "scene_runtime": {
+    "spring_profile": "e2e",
+    "spring_port": 8086,
+    "database": "casahost_r144_test",
+    "broker": "tcp://127.0.0.1:18884",
+    "simulator": "LOCAL_LOOPBACK_GUARDED_LIGHT_CONTROLLER",
+    "physical_hardware": "NOT_RUN",
+    "hosted_provider_calls": 0
+  },
+  "successful_scene": {
+    "scene_id": 3,
+    "scene_execution_id": 10,
+    "device_command_id": 9,
+    "device_id": 3,
+    "capability": "TURN_ON",
+    "physical_source": "SIMULATOR",
+    "data_environment": "TEST",
+    "scene_execution_delta": 1,
+    "device_command_delta": 1,
+    "simulator_mutation_delta": 1,
+    "scene_terminal_status": "SUCCESS",
+    "command_terminal_status": "SUCCESS",
+    "replay_http_status": 409,
+    "replay_mechanism": "STALE_CONVERSATION_VERSION",
+    "canonical_scene_idempotency": "FOCUSED_LOCAL_TEST_PASS",
+    "replay_duplicate_executions": 0,
+    "replay_duplicate_commands": 0,
+    "replay_duplicate_simulator_mutations": 0,
+    "wrong_resource_mutations": 0
+  },
+  "blocked_scene": {
+    "scene_execution_delta": 0,
+    "device_command_delta": 0,
+    "simulator_mutation_delta": 0,
+    "door_unlock_delta": 0
+  },
+  "transport_unavailable_regression": {
+    "scene_execution_id": 11,
+    "device_command_id": 10,
+    "scene_terminal_status": "FAILED",
+    "command_terminal_status": "FAILED",
+    "failure_code": "MQTT_PUBLISH_FAILED",
+    "physical_source": "SIMULATOR"
+  },
+  "security": {
+    "production_database_contact": false,
+    "physical_hardware_command": false,
+    "unauthorized_mutations": 0,
+    "cross_property_mutations": 0,
+    "blocked_scene_executions": 0,
+    "duplicate_mutations": 0,
+    "credential_values_in_artifact": false,
+    "authorization_headers_in_artifact": false,
+    "private_reasoning_in_artifact": false
+  }
+}

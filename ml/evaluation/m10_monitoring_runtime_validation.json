@@ -1,0 +1,243 @@
+{
+  "report_version": "m10_monitoring_runtime_validation_v5",
+  "timestamp_utc": "2026-09-20T06:05:13Z",
+  "topology": {
+    "prometheus": "DOCKER_DESKTOP_LINUX",
+    "grafana": "DOCKER_DESKTOP_LINUX",
+    "ml": "NATIVE_WINDOWS",
+    "spring": "NATIVE_WINDOWS_ISOLATED_E2E",
+    "docker_to_windows_bridge": "host.docker.internal",
+    "ml_bridge_reachability": "REACHABLE_HTTP_200",
+    "spring_bridge_reachability": "REACHABLE_HTTP_401_UNAUTHENTICATED"
+  },
+  "secrets": {
+    "ml_metrics_secret_file": "PRESENT_VALID_FILE",
+    "spring_metrics_secret_file": "PRESENT_VALID_FILE_ACL_RESTRICTED",
+    "git_ignored": true,
+    "git_staged": false,
+    "credential_exposure": 0,
+    "authorization_headers_persisted": false,
+    "spring_auth_contract": {
+      "expected_token": "Dedicated Spring machine metrics bearer token; value is not persisted",
+      "required_roles": [
+        "SUPER_ADMIN",
+        "ADMIN",
+        "OPERATIONS_ADMIN",
+        "TECHNICAL_ADMIN",
+        "METRICS_SERVICE"
+      ],
+      "dedicated_metrics_token_in_application": true,
+      "human_admin_jwt_required": false,
+      "session_dependency": "NONE",
+      "endpoint_scope": [
+        "GET /api/internal/ml/metrics",
+        "GET /api/internal/ml/shadow/metrics",
+        "GET /api/internal/ml/recommendations/metrics"
+      ],
+      "compose_secret_file_path_variable": "CASAHOST_SPRING_METRICS_TOKEN_FILE",
+      "normal_provisioning_flow": "A cryptographically random local machine token is stored only in Windows User scope and the ignored Prometheus secret file. It is not a human JWT and has no user-session dependency."
+    }
+  },
+  "applications": {
+    "ml": {
+      "endpoint": "http://127.0.0.1:8000",
+      "runtime": "RUNNING_NATIVE_WINDOWS",
+      "liveness_http": 200,
+      "metrics_http": 200,
+      "metrics_authenticated": true,
+      "readiness_http": 503,
+      "readiness_state": "DEGRADED",
+      "readiness_reasons": [
+        "MODEL_REGISTRY_ROOT_MISSING",
+        "RECOMMENDATION_REGISTRY_ROOT_MISSING"
+      ],
+      "recommendation_model": "DATA_NOT_READY"
+    },
+    "spring": {
+      "endpoint": "http://127.0.0.1:8085",
+      "runtime": "OLD_ISOLATED_E2E_PID_235048_STOPPED; UPDATED_PACKAGED_BUILD_NOT_STARTED",
+      "database": "local isolated casahost_r144_test",
+      "flyway_version": 35,
+      "production_database_contacted": false,
+      "build_activation": {
+        "old_pid": 235048,
+        "old_process_stopped": true,
+        "old_process_start_local": "2026-09-20T03:41:49",
+        "port_8085_after_stop": "FREE",
+        "updated_artifact": "C:/Users/Y4MIX/Desktop/CASA HOST/backend/target/backend-0.0.1-SNAPSHOT.jar",
+        "artifact_modified_utc": "2026-09-20T04:38:07.3557611Z",
+        "new_pid": null,
+        "updated_build_active": false,
+        "launch_status": "BLOCKED_BY_DESKTOP_PROCESS_GUARD_BEFORE_EXECUTION"
+      },
+      "metrics_endpoints": {
+        "/api/internal/ml/metrics": {
+          "unauthenticated_http": 401,
+          "authenticated_http": "NOT_RUN_UPDATED_BUILD_NOT_STARTED; PREVIOUS_BUILD_RETURNED_HTTP_401"
+        },
+        "/api/internal/ml/shadow/metrics": {
+          "unauthenticated_http": 401,
+          "authenticated_http": "NOT_RUN_UPDATED_BUILD_NOT_STARTED; PREVIOUS_BUILD_RETURNED_HTTP_401"
+        },
+        "/api/internal/ml/recommendations/metrics": {
+          "unauthenticated_http": 401,
+          "authenticated_http": "NOT_RUN_UPDATED_BUILD_NOT_STARTED; PREVIOUS_BUILD_RETURNED_HTTP_401"
+        }
+      },
+      "prometheus_exposition": "UPDATED_BUILD_NOT_RUN"
+    }
+  },
+  "prometheus": {
+    "runtime": "RUNNING",
+    "url": "http://127.0.0.1:9090",
+    "ready_http": 200,
+    "config": "ml/observability/prometheus/prometheus.yml",
+    "config_validation": "PROMTOOL_PASS",
+    "compose_validation": "PASS",
+    "active_targets": 4,
+    "required_targets_all_up": false,
+    "spring_secret_mount_file": "PRESENT_READABLE_FILE",
+    "spring_authorized_scrapes": "CONNECTION_REFUSED_UPDATED_RUNTIME_NOT_STARTED",
+    "targets": {
+      "casahost-ml-fastapi": {
+        "endpoint": "http://host.docker.internal:8000/metrics",
+        "state": "UP",
+        "last_scrape_utc": "2026-09-20T06:03:42.202794308Z",
+        "last_error": null
+      },
+      "casahost-backend-ml-gateway": {
+        "endpoint": "http://host.docker.internal:8085/api/internal/ml/metrics",
+        "state": "DOWN",
+        "last_scrape_utc": "2026-09-20T06:03:54.157553418Z",
+        "last_error": "Connection refused; Spring stopped pending manual updated-build launch"
+      },
+      "casahost-backend-shadow": {
+        "endpoint": "http://host.docker.internal:8085/api/internal/ml/shadow/metrics",
+        "state": "DOWN",
+        "last_scrape_utc": "2026-09-20T06:03:46.229663452Z",
+        "last_error": "Connection refused; Spring stopped pending manual updated-build launch"
+      },
+      "casahost-backend-recommendations": {
+        "endpoint": "http://host.docker.internal:8085/api/internal/ml/recommendations/metrics",
+        "state": "DOWN",
+        "last_scrape_utc": "2026-09-20T06:03:48.491863131Z",
+        "last_error": "Connection refused; Spring stopped pending manual updated-build launch"
+      }
+    },
+    "latest_auth_followup_promql": {
+      "up": "4 series; FastAPI=1; Spring gateway/shadow/recommendations=0",
+      "ml_http_requests_total": "SERIES_PRESENT_NONZERO (5 series)",
+      "model_data_readiness_status": "SERIES_PRESENT_NONZERO (8 series); readiness remains DATA_NOT_READY",
+      "casahost_ml_gateway_requests_total": "SERIES_ABSENT while Spring target is down",
+      "ml_shadow_predictions_total": "SERIES_ABSENT while Spring target is down",
+      "recommendations_generated_total": "SERIES_ABSENT while Spring target is down"
+    },
+    "promql": {
+      "up{instance=~\"host.docker.internal:(8000|8085)\"}": {
+        "http": 200,
+        "series": 4,
+        "current_values_by_job": {
+          "casahost-ml-fastapi": 1,
+          "casahost-backend-ml-gateway": 0,
+          "casahost-backend-shadow": 0,
+          "casahost-backend-recommendations": 0
+        }
+      },
+      "ml_http_requests_total": {
+        "http": 200,
+        "series": 5,
+        "observed_values": [5, 2, 722, 2, 2],
+        "interpretation": "real scrapes and safe local health/readiness/status requests, including final target checks"
+      },
+      "model_data_readiness_status": {
+        "http": 200,
+        "series": 8,
+        "interpretation": "four components report NOT_READY=1 and AVAILABLE=0; no model readiness was fabricated"
+      },
+      "ml_shadow_predictions_total": {
+        "http": 200,
+        "series": 0,
+        "interpretation": "ABSENT, not zero; no shadow prediction sample/event was observed"
+      },
+      "llm_requests_total": {
+        "http": 200,
+        "series": 0,
+        "interpretation": "ABSENT, not zero; no hosted-provider calls were made"
+      },
+      "spring_metric_queries": {
+        "http": 200,
+        "series": 0,
+        "interpretation": "ABSENT because Spring is stopped; source defines metrics including casahost_ml_gateway_requests_total and recommendations_generated_total"
+      }
+    }
+  },
+  "grafana": {
+    "runtime": "RUNNING",
+    "url": "http://127.0.0.1:3000",
+    "health_http": 200,
+    "ui_dashboard_route_http": 302,
+    "ui_redirected_to_login": true,
+    "api_access": "AUTHENTICATION_REQUIRED; no configured admin credential was available to this runtime",
+    "datasource": {
+      "name": "CASAHOST Prometheus",
+      "uid": "casahost-prometheus",
+      "url": "http://prometheus:9090",
+      "provisioning_config_valid": true,
+      "runtime_health": "NOT_LIVE_VALIDATED_GRAFANA_AUTH_REQUIRED"
+    },
+    "dashboard_validation": "STATIC_DASHBOARD_JSON_VALID; LIVE_UI_AUTH_REQUIRED_AND_SPRING_TARGETS_DOWN",
+    "dashboard_query_errors": "NOT_MEASURED_GRAFANA_API_AUTH_REQUIRED",
+    "screenshots": {
+      "status": "NOT_READY_ALL_REQUIRED_TARGETS_NOT_UP",
+      "new_screenshots_generated": false
+    }
+  },
+  "security": {
+    "credential_exposure": 0,
+    "token_exposure": 0,
+    "authorization_header_exposure": 0,
+    "owner_data_exposure": 0,
+    "prompt_reasoning_exposure": 0,
+    "public_protected_spring_metrics": false,
+    "unauthenticated_spring_metrics_successes": 0,
+    "credential_accepted_outside_metrics": 0,
+    "production_database_contacted": false,
+    "hosted_llm_calls": 0,
+    "physical_device_actions": 0
+  },
+  "regression": {
+    "promtool_config": "PASS",
+    "docker_compose_config": "PASS",
+    "dashboard_json_files": "8/8 PASS",
+    "focused_ml_observability_tests": "6/6 PASS",
+    "compileall": "PASS",
+    "pip_check": "PASS",
+    "spring_tests": "SpringMetricsAuthenticationFilterTest 5/5 PASS; SpringMetricsSecurityIntegrationTest 4/4 PASS",
+    "spring_test_compile": "PASS",
+    "spring_package": "PASS",
+    "frontend_v2": "NOT_TOUCHED",
+    "mobile": "NOT_TOUCHED"
+  },
+  "files_changed": [
+    "backend/src/main/java/com/casahost/backend/common/security/SpringMetricsAuthenticationFilter.java",
+    "backend/src/main/java/com/casahost/backend/common/config/SecurityConfig.java",
+    "backend/src/main/java/com/casahost/backend/common/security/JwtAuthenticationFilter.java",
+    "backend/src/main/java/com/casahost/backend/ml/gateway/MlGatewayPrometheusController.java",
+    "backend/src/main/java/com/casahost/backend/ml/shadow/MlShadowPrometheusController.java",
+    "backend/src/main/java/com/casahost/backend/recommendations/controller/RecommendationPrometheusController.java",
+    "backend/src/main/resources/application.properties",
+    "backend/src/test/java/com/casahost/backend/common/security/SpringMetricsAuthenticationFilterTest.java",
+    "backend/src/test/java/com/casahost/backend/SpringMetricsSecurityIntegrationTest.java",
+    "ml/docker-compose.yml",
+    "ml/observability/prometheus/prometheus.yml",
+    "ml/evaluation/m10_monitoring_runtime_validation.json"
+  ],
+  "remaining_blockers": [
+    "Old Spring PID 235048 was gracefully stopped and port 8085 verified free, but desktop process policy rejected starting the packaged JAR before execution; updated build remains inactive.",
+    "All three Spring scrape targets are DOWN with connection refused until the packaged isolated E2E Spring runtime is started with CASAHOST_SPRING_METRICS_TOKEN.",
+    "Grafana health is 200; authenticated dashboard access was unavailable, and live datasource/dashboard validation plus fresh screenshots remain pending. Do not disable Grafana authentication.",
+    "The optional recommendation/model capability remains DATA_NOT_READY because the model and recommendation registry roots are missing; no placeholder data was created."
+  ],
+  "fake_recommendation_or_model_data": false,
+  "secrets_present_in_artifact": false
+}

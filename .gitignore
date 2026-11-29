@@ -1,0 +1,88 @@
+# ==============================================================================
+# CASAHOST Platform — Root .gitignore
+# ==============================================================================
+
+# Environment & Secret Files (never commit credentials or local overrides)
+.env
+.env.*
+!.env.example
+/application.properties
+/backend/config/
+**/application-local.properties
+**/secrets.h
+!**/secrets.h.example
+!**/secrets.example.h
+/ml/secrets/
+/simulation/node-red/bedroom/runtime/
+
+# Superseded / Loose Root Scratch Artifacts
+/frontend/
+/META-INF/
+/in
+/mobile/fix_corruption.js
+/mobile/*_cutout.png
+/mobile/*_test.png
+
+# IDE, OS & Cache Directories
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.pnpm-store/
+.pytest_cache/
+/.tmp/
+/tmp/
+/ml/tmp/
+
+# Dependencies
+node_modules/
+/ml/.venv/
+.venv/
+
+# Java / Spring Boot Build & Scratch Files
+/backend/target/
+/backend/.jarinspect/
+/backend/com/
+/backend/T*.java
+hs_err_pid*
+replay_pid*
+
+# Electron / Vite / Next.js / Expo Build & Test Outputs
+/admin-desktop/.vite/
+/admin-desktop/out/
+/admin-desktop/artifacts/
+/admin-desktop/test-results/
+/frontend-v2/.next/
+/frontend-v2/playwright-report/
+/frontend-v2/test-results/
+/mobile/.expo/
+/mobile/.npm-cache/
+/mobile/.codex/
+/mobile/dist/
+/mobile/.tmp-*
+/mobile/tmp-*
+*.tsbuildinfo
+next-env.d.ts
+
+# Simulation Build Outputs
+/simulation/velxio/kitchen/.backups/
+/simulation/wokwi/kitchen/build/
+/simulation/wokwi/kitchen/build-lite/
+
+# MLflow, Snapshots & Model Artifacts
+mlruns/
+/ml/mlruns/
+/ml/snapshots/*.parquet
+/ml/snapshots/*.metadata.json
+/ml/snapshots/*.report.json
+/ml/artifacts/
+/ml/models/
+/ml/discovery/recommendation_feedback_*.json
+
+# Logs & Test Output Dumps
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/mobile/test_out.txt

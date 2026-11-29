@@ -1,0 +1,3 @@
+import type { ReactNode } from 'react';
+export interface SectionHeaderProps { readonly title: string; readonly eyebrow?: string; readonly description?: string; readonly actions?: ReactNode }
+export function SectionHeader({ title, eyebrow, description, actions }: SectionHeaderProps) { return <header className="flex items-start justify-between gap-4"><div>{eyebrow && <p className="mb-1 text-[9px] font-bold uppercase tracking-[0.14em] text-[var(--ch-brand)]">{eyebrow}</p>}<h2 className="text-[13px] font-semibold text-[var(--ch-text)]">{title}</h2>{description && <p className="mt-1 max-w-2xl text-[10px] leading-4 text-[var(--ch-text-secondary)]">{description}</p>}</div>{actions}</header>; }

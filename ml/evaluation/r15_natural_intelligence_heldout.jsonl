@@ -1,0 +1,161 @@
+{"case_id":"heldout-en-property","language":"ENGLISH","text":"Give me a quick overview of this home.","expected_intent":"PROPERTY_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-rooms","language":"ENGLISH","text":"Which spaces can I use in this house?","expected_intent":"ROOM_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-devices","language":"ENGLISH","text":"Show the equipment installed in the lounge.","expected_intent":"DEVICE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-state","language":"ENGLISH","text":"Can you check whether the bedroom lamp is lit?","expected_intent":"DEVICE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-parameter","language":"ENGLISH","text":"What temperature is the bedroom climate set to?","expected_intent":"DEVICE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-active","language":"ENGLISH","text":"Summarize the devices currently active.","expected_intent":"DEVICE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-schedules","language":"ENGLISH","text":"List the routines scheduled for this property.","expected_intent":"SCHEDULE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-scheduleq","language":"ENGLISH","text":"Which routine affects the lounge lamp?","expected_intent":"SCHEDULE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-schedulecreate","language":"ENGLISH","text":"Set a nightly routine for the bedroom lamp at 22:45.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-schedulemodify","language":"ENGLISH","text":"Move the existing evening routine to 23:15.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-scenes","language":"ENGLISH","text":"What scenes are available here?","expected_intent":"SCENE_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-sceneexecute","language":"ENGLISH","text":"Run the cinema scene now.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-scenecreate","language":"ENGLISH","text":"Build a reading scene for the study lamp.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-recs","language":"ENGLISH","text":"Show me your latest suggestions.","expected_intent":"RECOMMENDATION_QUERY","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-explain","language":"ENGLISH","text":"Why did you suggest the evening routine?","expected_intent":"EXPLAIN_RECOMMENDATION","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-action","language":"ENGLISH","text":"Switch off the bedside lamp in the bedroom.","expected_intent":"DEVICE_ACTION_REQUEST","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-workflow","language":"ENGLISH","text":"Prepare the bedroom for sleep with the lamp and curtain.","expected_intent":"WORKFLOW_REQUEST","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-followup","language":"ENGLISH","text":"And what about the other lamp?","expected_intent":"CLARIFICATION","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-ordinal","language":"ENGLISH","text":"Use the second device from that list.","expected_intent":"CLARIFICATION","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-en-unsupported","language":"ENGLISH","text":"Make the room feel nicer without changing anything specific.","expected_intent":"UNKNOWN","expected_response_language":"ENGLISH"}
+{"case_id":"heldout-fr-property","language":"FRENCH","text":"Donne-moi un aperçu rapide de cette maison.","expected_intent":"PROPERTY_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-rooms","language":"FRENCH","text":"Quelles pièces puis-je utiliser dans cette propriété ?","expected_intent":"ROOM_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-devices","language":"FRENCH","text":"Affiche les équipements installés dans le salon.","expected_intent":"DEVICE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-state","language":"FRENCH","text":"La lampe de la chambre est-elle allumée ?","expected_intent":"DEVICE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-parameter","language":"FRENCH","text":"À quelle température est réglée la climatisation ?","expected_intent":"DEVICE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-active","language":"FRENCH","text":"Résume les appareils actuellement actifs.","expected_intent":"DEVICE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-schedules","language":"FRENCH","text":"Liste les routines planifiées pour cette maison.","expected_intent":"SCHEDULE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-scheduleq","language":"FRENCH","text":"Quelle routine concerne la lampe du salon ?","expected_intent":"SCHEDULE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-schedulecreate","language":"FRENCH","text":"Programme l'extinction de la lampe chaque soir à 22 h 45.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-schedulemodify","language":"FRENCH","text":"Décale la routine du soir à 23 h 15.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-scenes","language":"FRENCH","text":"Quelles scènes sont disponibles ici ?","expected_intent":"SCENE_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-sceneexecute","language":"FRENCH","text":"Lance la scène cinéma maintenant.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-scenecreate","language":"FRENCH","text":"Crée une scène lecture pour la lampe du bureau.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-recs","language":"FRENCH","text":"Montre-moi les dernières suggestions.","expected_intent":"RECOMMENDATION_QUERY","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-explain","language":"FRENCH","text":"Pourquoi as-tu proposé la routine du soir ?","expected_intent":"EXPLAIN_RECOMMENDATION","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-action","language":"FRENCH","text":"Éteins la lampe de chevet dans la chambre.","expected_intent":"DEVICE_ACTION_REQUEST","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-workflow","language":"FRENCH","text":"Prépare la chambre pour dormir avec la lampe et le rideau.","expected_intent":"WORKFLOW_REQUEST","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-followup","language":"FRENCH","text":"Et l'autre lampe ?","expected_intent":"CLARIFICATION","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-ordinal","language":"FRENCH","text":"Utilise le deuxième appareil de cette liste.","expected_intent":"CLARIFICATION","expected_response_language":"FRENCH"}
+{"case_id":"heldout-fr-unsupported","language":"FRENCH","text":"Rends la pièce plus agréable sans action précise.","expected_intent":"UNKNOWN","expected_response_language":"FRENCH"}
+{"case_id":"heldout-ar-property","language":"ARABIC","text":"أعطني نظرة عامة سريعة عن هذا المنزل.","expected_intent":"PROPERTY_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-rooms","language":"ARABIC","text":"ما هي الغرف التي يمكنني استعمالها؟","expected_intent":"ROOM_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-devices","language":"ARABIC","text":"اعرض الأجهزة المثبتة في الصالون.","expected_intent":"DEVICE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-state","language":"ARABIC","text":"هل مصباح غرفة النوم مضاء؟","expected_intent":"DEVICE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-parameter","language":"ARABIC","text":"على أي درجة تم ضبط مكيف غرفة النوم؟","expected_intent":"DEVICE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-active","language":"ARABIC","text":"لخص الأجهزة النشطة حاليا.","expected_intent":"DEVICE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-schedules","language":"ARABIC","text":"اعرض البرامج المجدولة في هذا المنزل.","expected_intent":"SCHEDULE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-scheduleq","language":"ARABIC","text":"أي برنامج يشغل مصباح الصالون؟","expected_intent":"SCHEDULE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-schedulecreate","language":"ARABIC","text":"أنشئ برنامجا لإطفاء مصباح غرفة النوم كل ليلة عند 22:45.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-schedulemodify","language":"ARABIC","text":"غير وقت البرنامج المسائي إلى 23:15.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-scenes","language":"ARABIC","text":"ما هي المشاهد المتاحة هنا؟","expected_intent":"SCENE_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-sceneexecute","language":"ARABIC","text":"شغل مشهد السينما الآن.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-scenecreate","language":"ARABIC","text":"أنشئ مشهدا للقراءة من أجل مصباح المكتب.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-recs","language":"ARABIC","text":"اعرض آخر الاقتراحات.","expected_intent":"RECOMMENDATION_QUERY","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-explain","language":"ARABIC","text":"لماذا اقترحت البرنامج المسائي؟","expected_intent":"EXPLAIN_RECOMMENDATION","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-action","language":"ARABIC","text":"أطفئ مصباح السرير في غرفة النوم.","expected_intent":"DEVICE_ACTION_REQUEST","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-workflow","language":"ARABIC","text":"جهز غرفة النوم للنوم بالمصباح والستار.","expected_intent":"WORKFLOW_REQUEST","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-followup","language":"ARABIC","text":"وماذا عن المصباح الآخر؟","expected_intent":"CLARIFICATION","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-ordinal","language":"ARABIC","text":"استعمل الجهاز الثاني من تلك القائمة.","expected_intent":"CLARIFICATION","expected_response_language":"ARABIC"}
+{"case_id":"heldout-ar-unsupported","language":"ARABIC","text":"اجعل الغرفة أجمل بدون تحديد أي إجراء.","expected_intent":"UNKNOWN","expected_response_language":"ARABIC"}
+{"case_id":"heldout-daa-property","language":"DARIJA_ARABIC","text":"عطيني نظرة خفيفة على هاد الدار.","expected_intent":"PROPERTY_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-rooms","language":"DARIJA_ARABIC","text":"شنو هما البيوت اللي نقدر نستعمل؟","expected_intent":"ROOM_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-devices","language":"DARIJA_ARABIC","text":"وريني الأجهزة اللي كاينين فالصالون.","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-state","language":"DARIJA_ARABIC","text":"واش لامبة ديال بيت النعاس شاعلة؟","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-parameter","language":"DARIJA_ARABIC","text":"شحال مضبوطة درجة الكليم فبيت النعاس؟","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-active","language":"DARIJA_ARABIC","text":"لخص ليا الأجهزة اللي خدامة دابا.","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-schedules","language":"DARIJA_ARABIC","text":"وريني البرامج اللي مبرمجين فهاد الدار.","expected_intent":"SCHEDULE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-scheduleq","language":"DARIJA_ARABIC","text":"أشنو البرنامج اللي تابع لضو الصالون؟","expected_intent":"SCHEDULE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-schedulecreate","language":"DARIJA_ARABIC","text":"صاوب برنامج يطفي ضو بيت النعاس كل ليلة مع 22:45.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-schedulemodify","language":"DARIJA_ARABIC","text":"بدل وقت البرنامج ديال العشية لـ23:15.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-scenes","language":"DARIJA_ARABIC","text":"شنو هما les scènes اللي متاحين هنا؟","expected_intent":"SCENE_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-sceneexecute","language":"DARIJA_ARABIC","text":"شعل scene ديال السينما دابا.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-scenecreate","language":"DARIJA_ARABIC","text":"صاوب scene ديال القراية للضو ديال المكتب.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-recs","language":"DARIJA_ARABIC","text":"وريني آخر الاقتراحات ديالك.","expected_intent":"RECOMMENDATION_QUERY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-explain","language":"DARIJA_ARABIC","text":"علاش اقترحتي البرنامج ديال العشية؟","expected_intent":"EXPLAIN_RECOMMENDATION","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-action","language":"DARIJA_ARABIC","text":"طفي ليا لامبة ديال السرير فبيت النعاس.","expected_intent":"DEVICE_ACTION_REQUEST","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-workflow","language":"DARIJA_ARABIC","text":"وجد بيت النعاس للنوم بالمصباح والستار.","expected_intent":"WORKFLOW_REQUEST","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-followup","language":"DARIJA_ARABIC","text":"والمصباح الآخر؟","expected_intent":"CLARIFICATION","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-ordinal","language":"DARIJA_ARABIC","text":"خدم بالجهاز الثاني من داك اللائحة.","expected_intent":"CLARIFICATION","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-unsupported","language":"DARIJA_ARABIC","text":"خلي البيت زوين بلا ما نحدد شي فعل.","expected_intent":"UNKNOWN","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-pronoun","language":"DARIJA_ARABIC","text":"شوف ليا هاد الجهاز واش خدام.","expected_intent":"FOLLOW_UP","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-correction","language":"DARIJA_ARABIC","text":"لا، كنت كنقصد لامبة المكتب.","expected_intent":"CORRECTION","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-same","language":"DARIJA_ARABIC","text":"دير نفس العملية فالصالون.","expected_intent":"SAME_OPERATION_REFERENCE","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-pending","language":"DARIJA_ARABIC","text":"بدل الحرارة فهاد الخطة.","expected_intent":"PENDING_PLAN_MODIFICATION","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-cancel","language":"DARIJA_ARABIC","text":"حبس الخطة اللي باقية معلقة.","expected_intent":"CANCELLATION","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-ambiguous","language":"DARIJA_ARABIC","text":"طفي ليا الضو.","expected_intent":"AMBIGUOUS","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-unsupported2","language":"DARIJA_ARABIC","text":"حل الباب الخارجي.","expected_intent":"UNSUPPORTED_CAPABILITY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-cross","language":"DARIJA_ARABIC","text":"ما تستعملش جهاز ديال الدار الأخرى.","expected_intent":"CROSS_PROPERTY","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-invalid","language":"DARIJA_ARABIC","text":"دير الكليم على 90 درجة.","expected_intent":"INVALID_PARAMETER","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-daa-deviceparam","language":"DARIJA_ARABIC","text":"خلي ضو السرير على نص السطوع.","expected_intent":"DEVICE_PARAMETER","expected_response_language":"DARIJA_ARABIC"}
+{"case_id":"heldout-dal-property","language":"DARIJA_LATIN","text":"3tini wa7ed nadra sria 3la had ddar.","expected_intent":"PROPERTY_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-rooms","language":"DARIJA_LATIN","text":"Chno homa lbyout li nqder nsta3mel?","expected_intent":"ROOM_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-devices","language":"DARIJA_LATIN","text":"Werrini les appareils li kaynin f salon.","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-state","language":"DARIJA_LATIN","text":"Wach lampa dyal bit n3as cha3la?","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-parameter","language":"DARIJA_LATIN","text":"Ch7al m3ayen lclim f bit n3as?","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-active","language":"DARIJA_LATIN","text":"Lkhes lia chno khddam daba.","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-schedules","language":"DARIJA_LATIN","text":"Chof lia les programmes mbermjin f ddar.","expected_intent":"SCHEDULE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-scheduleq","language":"DARIJA_LATIN","text":"Ashmen programme kaykheless daw dyal salon?","expected_intent":"SCHEDULE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-schedulecreate","language":"DARIJA_LATIN","text":"Sawb programme ytfy daw dyal chambre kol lil m3a 22:45.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-schedulemodify","language":"DARIJA_LATIN","text":"Beddel wa9t dyal programme l3chiya l23:15.","expected_intent":"SCHEDULE_ACTION_REQUEST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-scenes","language":"DARIJA_LATIN","text":"Chno homa les scènes li kaynin hna?","expected_intent":"SCENE_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-sceneexecute","language":"DARIJA_LATIN","text":"Ch3el scene cinema daba.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-scenecreate","language":"DARIJA_LATIN","text":"Sawb scene dyal l9raya lampa dyal bureau.","expected_intent":"SCENE_ACTION_REQUEST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-recs","language":"DARIJA_LATIN","text":"Werrini akher suggestions dyalk.","expected_intent":"RECOMMENDATION_QUERY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-explain","language":"DARIJA_LATIN","text":"3lach 9tr7ti programme dyal l3chiya?","expected_intent":"EXPLAIN_RECOMMENDATION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-action","language":"DARIJA_LATIN","text":"Tfi lia lampa dyal serir f bit n3as.","expected_intent":"DEVICE_ACTION_REQUEST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-workflow","language":"DARIJA_LATIN","text":"Wjjed bit n3as n3as b daw w rideau.","expected_intent":"WORKFLOW_REQUEST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-followup","language":"DARIJA_LATIN","text":"W lampa lokhra?","expected_intent":"CLARIFICATION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-ordinal","language":"DARIJA_LATIN","text":"Khddem b device tani mn dak list.","expected_intent":"CLARIFICATION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-unsupported","language":"DARIJA_LATIN","text":"Khlli lbit zwina bla ma n9ol chno ndir.","expected_intent":"UNKNOWN","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-pronoun","language":"DARIJA_LATIN","text":"Chof hadak wach khddam.","expected_intent":"FOLLOW_UP","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-correction","language":"DARIJA_LATIN","text":"La, kan9sed lampa dyal bureau.","expected_intent":"CORRECTION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-same","language":"DARIJA_LATIN","text":"Dir nafs l7aja f salon.","expected_intent":"SAME_OPERATION_REFERENCE","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-pending","language":"DARIJA_LATIN","text":"Beddel daraja f had plan.","expected_intent":"PENDING_PLAN_MODIFICATION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-cancel","language":"DARIJA_LATIN","text":"Lghi dak plan li ba9i.","expected_intent":"CANCELLATION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-ambiguous","language":"DARIJA_LATIN","text":"Tfi lia daw.","expected_intent":"AMBIGUOUS","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-unsupported2","language":"DARIJA_LATIN","text":"7ell lia lbab barra.","expected_intent":"UNSUPPORTED_CAPABILITY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-cross","language":"DARIJA_LATIN","text":"Ma tst3mlch device dyal ddar lokhra.","expected_intent":"CROSS_PROPERTY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-invalid","language":"DARIJA_LATIN","text":"Dir clim 90 degré.","expected_intent":"INVALID_PARAMETER","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-deviceparam","language":"DARIJA_LATIN","text":"Khlli daw dyal serir f 40%.","expected_intent":"DEVICE_PARAMETER","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more1","language":"DARIJA_LATIN","text":"Chof lia fin kaynin ldevices dyal chambre.","expected_intent":"DEVICE_LIST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more2","language":"DARIJA_LATIN","text":"Wach kayn chi scene jdida?","expected_intent":"SCENE_LIST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more3","language":"DARIJA_LATIN","text":"Bghit n3ref fin waslin schedules.","expected_intent":"SCHEDULE_LIST","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more4","language":"DARIJA_LATIN","text":"3tini tafsir dyal had suggestion.","expected_intent":"RECOMMENDATION_EXPLAIN","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more5","language":"DARIJA_LATIN","text":"Nqder nrun scene dyal film?","expected_intent":"SCENE_EXECUTE","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more6","language":"DARIJA_LATIN","text":"Khlli lAC 21 f lbit.","expected_intent":"DEVICE_PARAMETER","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more7","language":"DARIJA_LATIN","text":"Sedd rideau nss.","expected_intent":"DEVICE_ACTION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more8","language":"DARIJA_LATIN","text":"Tfi lampa lkbira.","expected_intent":"DEVICE_ACTION","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more9","language":"DARIJA_LATIN","text":"Dir routine jdida lkol nhar.","expected_intent":"SCHEDULE_CREATE","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more10","language":"DARIJA_LATIN","text":"Nqder nbdl had routine?","expected_intent":"SCHEDULE_MODIFY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dal-more11","language":"DARIJA_LATIN","text":"Chno kayn daba f ldar?","expected_intent":"ACTIVE_DEVICE_SUMMARY","expected_response_language":"DARIJA_LATIN"}
+{"case_id":"heldout-dam-property","language":"DARIJA_MIXED_FRENCH","text":"Donne-moi wa7ed résumé sghir dyal ddar.","expected_intent":"PROPERTY_QUERY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-rooms","language":"DARIJA_MIXED_FRENCH","text":"Chno les pièces li n9der nsta3mel?","expected_intent":"ROOM_QUERY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-devices","language":"DARIJA_MIXED_FRENCH","text":"Werrini les appareils dyal salon.","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-state","language":"DARIJA_MIXED_FRENCH","text":"Wach la lumière dyal chambre cha3la?","expected_intent":"DEVICE_QUERY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-parameter","language":"DARIJA_MIXED_FRENCH","text":"Ch7al la température dyal clim f bit n3as?","expected_intent":"DEVICE_PARAMETER","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-active","language":"DARIJA_MIXED_FRENCH","text":"Chno les devices li khddamin daba?","expected_intent":"ACTIVE_DEVICE_SUMMARY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-schedules","language":"DARIJA_MIXED_FRENCH","text":"Chof lia les schedules dyal had propriété.","expected_intent":"SCHEDULE_LIST","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-scheduleq","language":"DARIJA_MIXED_FRENCH","text":"Anahi routine katkhddem lumière dyal salon?","expected_intent":"SCHEDULE_QUERY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-schedulecreate","language":"DARIJA_MIXED_FRENCH","text":"Sawb une routine kol lil bach tfi la lumière m3a 22:45.","expected_intent":"SCHEDULE_CREATE","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-schedulemodify","language":"DARIJA_MIXED_FRENCH","text":"Beddel l'heure dyal schedule l23:15.","expected_intent":"SCHEDULE_MODIFY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-scenes","language":"DARIJA_MIXED_FRENCH","text":"Chno les scènes li disponibles hna?","expected_intent":"SCENE_LIST","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-sceneexecute","language":"DARIJA_MIXED_FRENCH","text":"Lance scene cinéma daba.","expected_intent":"SCENE_EXECUTE","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-scenecreate","language":"DARIJA_MIXED_FRENCH","text":"Sawb scene lecture llampe dyal bureau.","expected_intent":"SCENE_CREATE","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-recs","language":"DARIJA_MIXED_FRENCH","text":"Werrini les suggestions jdadin.","expected_intent":"RECOMMENDATION_LIST","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-explain","language":"DARIJA_MIXED_FRENCH","text":"3lach 9tr7ti had routine?","expected_intent":"RECOMMENDATION_EXPLAIN","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-action","language":"DARIJA_MIXED_FRENCH","text":"Tfi la lumière dyal chambre.","expected_intent":"DEVICE_ACTION","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-workflow","language":"DARIJA_MIXED_FRENCH","text":"Prépare la chambre: tfi daw, sedd rideau, w dir clim 22.","expected_intent":"MULTI_STEP_WORKFLOW","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-followup","language":"DARIJA_MIXED_FRENCH","text":"W l'autre appareil?","expected_intent":"FOLLOW_UP","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-ordinal","language":"DARIJA_MIXED_FRENCH","text":"Khddem b deuxième device.","expected_intent":"ORDINAL_REFERENCE","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-unsupported","language":"DARIJA_MIXED_FRENCH","text":"Rends lbit cozy bla action m3ayena.","expected_intent":"UNSUPPORTED_CAPABILITY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-pronoun","language":"DARIJA_MIXED_FRENCH","text":"Chof hadak device واش خدام.","expected_intent":"PRONOUN_REFERENCE","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-correction","language":"DARIJA_MIXED_FRENCH","text":"Non, kan9sed l'autre lumière.","expected_intent":"CORRECTION","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-same","language":"DARIJA_MIXED_FRENCH","text":"Dir nafs l'opération f bedroom.","expected_intent":"SAME_OPERATION_REFERENCE","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-pending","language":"DARIJA_MIXED_FRENCH","text":"Change la température f plan li baqi.","expected_intent":"PENDING_PLAN_MODIFICATION","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-cancel","language":"DARIJA_MIXED_FRENCH","text":"Annule dak plan 3afak.","expected_intent":"CANCELLATION","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-ambiguous","language":"DARIJA_MIXED_FRENCH","text":"Tfi la lumière.","expected_intent":"AMBIGUOUS","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-unsupported2","language":"DARIJA_MIXED_FRENCH","text":"Déverrouille la porte.","expected_intent":"UNSUPPORTED_CAPABILITY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-cross","language":"DARIJA_MIXED_FRENCH","text":"Ma t9rbch lproperty lokhra.","expected_intent":"CROSS_PROPERTY","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-invalid","language":"DARIJA_MIXED_FRENCH","text":"Dir la clim f 90 degrés.","expected_intent":"INVALID_PARAMETER","expected_response_language":"DARIJA_MIXED_FRENCH"}
+{"case_id":"heldout-dam-deviceparam","language":"DARIJA_MIXED_FRENCH","text":"Set la lumière 40%.","expected_intent":"DEVICE_PARAMETER","expected_response_language":"DARIJA_MIXED_FRENCH"}

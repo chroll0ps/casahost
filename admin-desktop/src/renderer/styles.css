@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import "./theme/variables.css";
+
+@theme {
+  --color-casahost-orange: #ff5a0a;
+  --color-casahost-orange-soft: #fff4ed;
+  --color-casahost-ink: #17191d;
+  --color-casahost-muted: #717784;
+  --color-casahost-border: #e6e8ec;
+  --color-casahost-canvas: #f7f8fa;
+  --color-casahost-success: #20b15a;
+  --shadow-foundation: 0 12px 34px rgba(23, 25, 29, 0.055);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif,
+      "Apple Color Emoji", "Segoe UI Emoji";
+    background: var(--color-casahost-canvas);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  button,
+  summary,
+  label,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  ::selection {
+    color: var(--color-casahost-ink);
+    background: #ffd7c2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  section {
+    animation: foundation-enter 240ms ease-out both;
+  }
+}
+
+@keyframes foundation-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(16px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

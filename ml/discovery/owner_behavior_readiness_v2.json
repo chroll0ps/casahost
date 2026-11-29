@@ -1,0 +1,1231 @@
+{
+  "PER_PROPERTY_MODEL_READINESS": "NOT_READY",
+  "approved_data_pipeline": "READY",
+  "baseline": {
+    "abstention_count": 1,
+    "abstention_reasons": {
+      "TOO_FEW_DISTINCT_DAYS": 1
+    },
+    "candidate_count": 0,
+    "config": {
+      "allowed_data_environments": [
+        "DEVELOPMENT"
+      ],
+      "max_dispersion_minutes": 20.0,
+      "min_distinct_days": 3,
+      "min_occurrence_ratio": 0.6,
+      "min_occurrences": 3,
+      "observation_window_days": 30,
+      "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+    },
+    "per_property": {
+      "pro_765e60a22d9cf236aff0b77f": {
+        "abstention_count": 1,
+        "abstention_reason": "TOO_FEW_DISTINCT_DAYS",
+        "baseline_status": "INSUFFICIENT_DATA",
+        "candidate_count": 0,
+        "candidates": [],
+        "chronological": {
+          "abstentions": 1,
+          "eligible_candidates": 0,
+          "history_window": {
+            "end": "2026-09-15",
+            "start": "2026-08-26"
+          },
+          "holdout_window": {
+            "end": "2026-09-15",
+            "start": "2026-09-09"
+          },
+          "non_persisted_candidates": 0,
+          "persisted_candidates": 0,
+          "raw": {
+            "acceptance_metrics": null,
+            "config": {
+              "allowed_data_environments": [
+                "DEVELOPMENT"
+              ],
+              "max_dispersion_minutes": 20.0,
+              "min_distinct_days": 3,
+              "min_occurrence_ratio": 0.6,
+              "min_occurrences": 3,
+              "observation_window_days": 30,
+              "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+            },
+            "holdout_event_count": 238,
+            "metric_name": "routine_persistence",
+            "persisted_candidate_count": 0,
+            "routine_persistence_rate": null,
+            "status": "INSUFFICIENT_DATA",
+            "train_candidate_count": 0,
+            "train_end_exclusive": "2026-09-09",
+            "train_event_count": 135
+          }
+        },
+        "event_count": 373,
+        "history_window": {
+          "end": "2026-09-15",
+          "start": "2026-08-26"
+        },
+        "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+        "readiness": {
+          "PER_PROPERTY_MODEL_READINESS": "NOT_READY",
+          "baseline_config": {
+            "allowed_data_environments": [
+              "DEVELOPMENT"
+            ],
+            "max_dispersion_minutes": 20.0,
+            "min_distinct_days": 3,
+            "min_occurrence_ratio": 0.6,
+            "min_occurrences": 3,
+            "observation_window_days": 30,
+            "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+          },
+          "baseline_evaluation_available": true,
+          "candidate_count": 0,
+          "chronological_holdout_available": true,
+          "devices": 4,
+          "distinct_days": 21,
+          "earliest_local_date": "2026-08-26",
+          "eligible_events": 373,
+          "gates": {
+            "chronological_holdout": "PASS",
+            "min_devices": "PASS",
+            "min_distinct_days": "PASS",
+            "min_eligible_events": "PASS",
+            "min_non_routine_events": "PASS",
+            "min_properties": "PASS",
+            "min_routine_examples": "FAIL: 0/3"
+          },
+          "latest_local_date": "2026-09-15",
+          "lifecycle_status": "COLLECTING",
+          "non_routine_event_count": 373,
+          "production_ready": false,
+          "properties": 1,
+          "readiness_config": {
+            "holdout_days": 7,
+            "min_devices": 3,
+            "min_distinct_days": 14,
+            "min_eligible_events": 30,
+            "min_non_routine_events": 10,
+            "min_properties": 1,
+            "min_routine_examples": 3
+          },
+          "readiness_diagnostics": {
+            "thresholds_are_frozen": true,
+            "top_repeated_action_keys": [
+              {
+                "capability": "TURN_ON",
+                "device_id_pseudo": "dev_635d855c31bd568aa40b3ff7",
+                "distance_to_max_dispersion_minutes": 741.333,
+                "distance_to_min_distinct_days": 0,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 17,
+                "normalized_action": "ON",
+                "normalized_value": null,
+                "occurrence_count": 127,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "12:57",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 761.333
+              },
+              {
+                "capability": "TURN_OFF",
+                "device_id_pseudo": "dev_384472c6c138bb5b02939423",
+                "distance_to_max_dispersion_minutes": 1025.233,
+                "distance_to_min_distinct_days": 0,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 17,
+                "normalized_action": "OFF",
+                "normalized_value": null,
+                "occurrence_count": 99,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "17:41",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 1045.233
+              },
+              {
+                "capability": "TURN_ON",
+                "device_id_pseudo": "dev_384472c6c138bb5b02939423",
+                "distance_to_max_dispersion_minutes": 775.117,
+                "distance_to_min_distinct_days": 0,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 17,
+                "normalized_action": "ON",
+                "normalized_value": null,
+                "occurrence_count": 89,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "10:41",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 795.117
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 891.783,
+                "distance_to_min_distinct_days": 9,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 5,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "50",
+                "occurrence_count": 7,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "16:55",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 911.783
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 877.733,
+                "distance_to_min_distinct_days": 9,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 5,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "100",
+                "occurrence_count": 6,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "16:12",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 897.733
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 1173.417,
+                "distance_to_min_distinct_days": 11,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 3,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "30",
+                "occurrence_count": 7,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "03:14",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 1193.417
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 832.1,
+                "distance_to_min_distinct_days": 11,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 3,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "75",
+                "occurrence_count": 4,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "05:51",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 852.1
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 945.917,
+                "distance_to_min_distinct_days": 11,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 3,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "40",
+                "occurrence_count": 3,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "17:41",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 965.917
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 1098.317,
+                "distance_to_min_distinct_days": 12,
+                "distance_to_min_occurrences": 1,
+                "distinct_local_days": 2,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "35",
+                "occurrence_count": 2,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "19:43",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 1118.317
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 648.1,
+                "distance_to_min_distinct_days": 12,
+                "distance_to_min_occurrences": 1,
+                "distinct_local_days": 2,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "25",
+                "occurrence_count": 2,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "17:52",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 668.1
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 289.983,
+                "distance_to_min_distinct_days": 12,
+                "distance_to_min_occurrences": 1,
+                "distinct_local_days": 2,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "32",
+                "occurrence_count": 2,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "22:56",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 309.983
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 647.783,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 0,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "39",
+                "occurrence_count": 3,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "05:17",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 667.783
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "78",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "17:43",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "62",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "19:49",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "34",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "00:51",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "24",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "04:35",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "29",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "04:36",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "54",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "04:38",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "42",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "06:54",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              },
+              {
+                "capability": "SET_POSITION",
+                "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+                "distance_to_max_dispersion_minutes": 0,
+                "distance_to_min_distinct_days": 13,
+                "distance_to_min_occurrences": 2,
+                "distinct_local_days": 1,
+                "normalized_action": "SET_POSITION",
+                "normalized_value": "60",
+                "occurrence_count": 1,
+                "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+                "representative_local_time": "17:42",
+                "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+                "time_dispersion_minutes": 0.0
+              }
+            ]
+          },
+          "reason": "GATES_NOT_MET",
+          "routine_persistence_available": true,
+          "stable_candidate_count": 0,
+          "status": "INSUFFICIENT_OWNER_BEHAVIOR_DATA"
+        },
+        "routine_count": 0
+      }
+    },
+    "routine_count": 0
+  },
+  "baseline_evaluation": "READY",
+  "chronological_evaluation": {
+    "abstentions": 1,
+    "eligible_candidates": 0,
+    "history_window": {
+      "end": "2026-09-15",
+      "start": "2026-08-26"
+    },
+    "holdout_window": {
+      "end": "2026-09-15",
+      "start": "2026-09-09"
+    },
+    "non_persisted_candidates": 0,
+    "per_property": {
+      "pro_765e60a22d9cf236aff0b77f": {
+        "abstentions": 1,
+        "eligible_candidates": 0,
+        "history_window": {
+          "end": "2026-09-15",
+          "start": "2026-08-26"
+        },
+        "holdout_window": {
+          "end": "2026-09-15",
+          "start": "2026-09-09"
+        },
+        "non_persisted_candidates": 0,
+        "persisted_candidates": 0,
+        "raw": {
+          "acceptance_metrics": null,
+          "config": {
+            "allowed_data_environments": [
+              "DEVELOPMENT"
+            ],
+            "max_dispersion_minutes": 20.0,
+            "min_distinct_days": 3,
+            "min_occurrence_ratio": 0.6,
+            "min_occurrences": 3,
+            "observation_window_days": 30,
+            "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+          },
+          "holdout_event_count": 238,
+          "metric_name": "routine_persistence",
+          "persisted_candidate_count": 0,
+          "routine_persistence_rate": null,
+          "status": "INSUFFICIENT_DATA",
+          "train_candidate_count": 0,
+          "train_end_exclusive": "2026-09-09",
+          "train_event_count": 135
+        }
+      }
+    },
+    "persisted_candidates": 0,
+    "random_split": false
+  },
+  "duplicate_event_count": 0,
+  "forensic_trace": {
+    "BASELINE_EVALUATION": {
+      "status": "PASS"
+    },
+    "BUILD_INCREMENTAL_ARROW_TABLE": {
+      "column_count": 20,
+      "columns": [
+        {
+          "name": "dataset_event_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "property_id_pseudo",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "room_id_pseudo",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "device_id_pseudo",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "device_type",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "capability",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "normalized_action",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "normalized_value",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "requested_at_utc",
+          "nullable": true,
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "property_timezone",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "local_datetime",
+          "nullable": true,
+          "type": "timestamp[us, tz=Africa/Casablanca]"
+        },
+        {
+          "name": "local_date",
+          "nullable": true,
+          "type": "date32[day]"
+        },
+        {
+          "name": "local_time",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "local_hour",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "day_of_week",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "is_weekend",
+          "nullable": true,
+          "type": "bool"
+        },
+        {
+          "name": "outcome",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "origin",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "data_environment",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "physical_source",
+          "nullable": true,
+          "type": "large_string"
+        }
+      ]
+    },
+    "CAST_INCREMENTAL_TO_CANONICAL": {
+      "column_count": 20,
+      "columns": [
+        {
+          "name": "dataset_event_id",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "property_id_pseudo",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "room_id_pseudo",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "device_id_pseudo",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "device_type",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "capability",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "normalized_action",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "normalized_value",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "requested_at_utc",
+          "nullable": true,
+          "type": "timestamp[us, tz=UTC]"
+        },
+        {
+          "name": "property_timezone",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "local_datetime",
+          "nullable": true,
+          "type": "timestamp[us, tz=Africa/Casablanca]"
+        },
+        {
+          "name": "local_date",
+          "nullable": true,
+          "type": "date32[day]"
+        },
+        {
+          "name": "local_time",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "local_hour",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "day_of_week",
+          "nullable": true,
+          "type": "int64"
+        },
+        {
+          "name": "is_weekend",
+          "nullable": true,
+          "type": "bool"
+        },
+        {
+          "name": "outcome",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "origin",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "data_environment",
+          "nullable": true,
+          "type": "large_string"
+        },
+        {
+          "name": "physical_source",
+          "nullable": true,
+          "type": "large_string"
+        }
+      ]
+    },
+    "CAST_V1_TO_CANONICAL": {
+      "row_count": 372,
+      "schema_version": "schedule_opportunity_events_schema_v1"
+    },
+    "CHRONOLOGICAL_EVALUATION": {
+      "status": "PASS"
+    },
+    "CONCAT_TABLES": {
+      "row_count": 373
+    },
+    "DEDUPLICATE_EVENT_IDS": {
+      "duplicate_dataset_event_ids": 0,
+      "new_unique_approved_rows": 1,
+      "v1_rows": 372
+    },
+    "EXTRACT_INCREMENTAL_APPROVED_ROWS": {
+      "row_count": 1
+    },
+    "READINESS_EVALUATION": {
+      "status": "PASS"
+    },
+    "READ_BACK_V2": {
+      "row_count": 373,
+      "status": "PASS"
+    },
+    "READ_V1_METADATA": {
+      "path": "snapshots\\owner_behavior_validation_v1.metadata.json",
+      "row_count": 372,
+      "schema_version": "schedule_opportunity_events_schema_v1"
+    },
+    "READ_V1_PARQUET": {
+      "path": "snapshots\\owner_behavior_validation_v1.parquet",
+      "row_count": 372,
+      "schema": {
+        "column_count": 20,
+        "columns": [
+          {
+            "name": "dataset_event_id",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "property_id_pseudo",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "room_id_pseudo",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "device_id_pseudo",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "device_type",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "capability",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "normalized_action",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "normalized_value",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "requested_at_utc",
+            "nullable": true,
+            "type": "timestamp[us, tz=UTC]"
+          },
+          {
+            "name": "property_timezone",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "local_datetime",
+            "nullable": true,
+            "type": "timestamp[us, tz=Africa/Casablanca]"
+          },
+          {
+            "name": "local_date",
+            "nullable": true,
+            "type": "date32[day]"
+          },
+          {
+            "name": "local_time",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "local_hour",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "day_of_week",
+            "nullable": true,
+            "type": "int64"
+          },
+          {
+            "name": "is_weekend",
+            "nullable": true,
+            "type": "bool"
+          },
+          {
+            "name": "outcome",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "origin",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "data_environment",
+            "nullable": true,
+            "type": "large_string"
+          },
+          {
+            "name": "physical_source",
+            "nullable": true,
+            "type": "large_string"
+          }
+        ]
+      }
+    },
+    "SORT_CANONICAL_DATASET": {
+      "stage": "IN_WRITER"
+    },
+    "VALIDATE_V1_SCHEMA": {
+      "schema_version": "schedule_opportunity_events_schema_v1"
+    },
+    "WRITE_V2_PARQUET": {
+      "stage": "ATOMIC_TEMPORARY_WRITE"
+    }
+  },
+  "model_training_started": false,
+  "new_event_count": 1,
+  "operational_database_modified": false,
+  "production_provenance_modified": false,
+  "readiness": {
+    "PER_PROPERTY_MODEL_READINESS": "NOT_READY",
+    "approved_data_pipeline": "READY",
+    "baseline_evaluation": "READY",
+    "per_property": {
+      "pro_765e60a22d9cf236aff0b77f": {
+        "PER_PROPERTY_MODEL_READINESS": "NOT_READY",
+        "baseline_config": {
+          "allowed_data_environments": [
+            "DEVELOPMENT"
+          ],
+          "max_dispersion_minutes": 20.0,
+          "min_distinct_days": 3,
+          "min_occurrence_ratio": 0.6,
+          "min_occurrences": 3,
+          "observation_window_days": 30,
+          "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+        },
+        "baseline_evaluation_available": true,
+        "candidate_count": 0,
+        "chronological_holdout_available": true,
+        "devices": 4,
+        "distinct_days": 21,
+        "earliest_local_date": "2026-08-26",
+        "eligible_events": 373,
+        "gates": {
+          "chronological_holdout": "PASS",
+          "min_devices": "PASS",
+          "min_distinct_days": "PASS",
+          "min_eligible_events": "PASS",
+          "min_non_routine_events": "PASS",
+          "min_properties": "PASS",
+          "min_routine_examples": "FAIL: 0/3"
+        },
+        "latest_local_date": "2026-09-15",
+        "lifecycle_status": "COLLECTING",
+        "non_routine_event_count": 373,
+        "production_ready": false,
+        "properties": 1,
+        "readiness_config": {
+          "holdout_days": 7,
+          "min_devices": 3,
+          "min_distinct_days": 14,
+          "min_eligible_events": 30,
+          "min_non_routine_events": 10,
+          "min_properties": 1,
+          "min_routine_examples": 3
+        },
+        "readiness_diagnostics": {
+          "thresholds_are_frozen": true,
+          "top_repeated_action_keys": [
+            {
+              "capability": "TURN_ON",
+              "device_id_pseudo": "dev_635d855c31bd568aa40b3ff7",
+              "distance_to_max_dispersion_minutes": 741.333,
+              "distance_to_min_distinct_days": 0,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 17,
+              "normalized_action": "ON",
+              "normalized_value": null,
+              "occurrence_count": 127,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "12:57",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 761.333
+            },
+            {
+              "capability": "TURN_OFF",
+              "device_id_pseudo": "dev_384472c6c138bb5b02939423",
+              "distance_to_max_dispersion_minutes": 1025.233,
+              "distance_to_min_distinct_days": 0,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 17,
+              "normalized_action": "OFF",
+              "normalized_value": null,
+              "occurrence_count": 99,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "17:41",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 1045.233
+            },
+            {
+              "capability": "TURN_ON",
+              "device_id_pseudo": "dev_384472c6c138bb5b02939423",
+              "distance_to_max_dispersion_minutes": 775.117,
+              "distance_to_min_distinct_days": 0,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 17,
+              "normalized_action": "ON",
+              "normalized_value": null,
+              "occurrence_count": 89,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "10:41",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 795.117
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 891.783,
+              "distance_to_min_distinct_days": 9,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 5,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "50",
+              "occurrence_count": 7,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "16:55",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 911.783
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 877.733,
+              "distance_to_min_distinct_days": 9,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 5,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "100",
+              "occurrence_count": 6,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "16:12",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 897.733
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 1173.417,
+              "distance_to_min_distinct_days": 11,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 3,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "30",
+              "occurrence_count": 7,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "03:14",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 1193.417
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 832.1,
+              "distance_to_min_distinct_days": 11,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 3,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "75",
+              "occurrence_count": 4,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "05:51",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 852.1
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 945.917,
+              "distance_to_min_distinct_days": 11,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 3,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "40",
+              "occurrence_count": 3,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "17:41",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 965.917
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 1098.317,
+              "distance_to_min_distinct_days": 12,
+              "distance_to_min_occurrences": 1,
+              "distinct_local_days": 2,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "35",
+              "occurrence_count": 2,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "19:43",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 1118.317
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 648.1,
+              "distance_to_min_distinct_days": 12,
+              "distance_to_min_occurrences": 1,
+              "distinct_local_days": 2,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "25",
+              "occurrence_count": 2,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "17:52",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 668.1
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 289.983,
+              "distance_to_min_distinct_days": 12,
+              "distance_to_min_occurrences": 1,
+              "distinct_local_days": 2,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "32",
+              "occurrence_count": 2,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "22:56",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 309.983
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 647.783,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 0,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "39",
+              "occurrence_count": 3,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "05:17",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 667.783
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "78",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "17:43",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "62",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "19:49",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "34",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "00:51",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "24",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "04:35",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "29",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "04:36",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "54",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "04:38",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "42",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "06:54",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            },
+            {
+              "capability": "SET_POSITION",
+              "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+              "distance_to_max_dispersion_minutes": 0,
+              "distance_to_min_distinct_days": 13,
+              "distance_to_min_occurrences": 2,
+              "distinct_local_days": 1,
+              "normalized_action": "SET_POSITION",
+              "normalized_value": "60",
+              "occurrence_count": 1,
+              "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+              "representative_local_time": "17:42",
+              "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+              "time_dispersion_minutes": 0.0
+            }
+          ]
+        },
+        "reason": "GATES_NOT_MET",
+        "routine_persistence_available": true,
+        "stable_candidate_count": 0,
+        "status": "INSUFFICIENT_OWNER_BEHAVIOR_DATA"
+      }
+    }
+  },
+  "runtime_status": "SUCCESS",
+  "snapshot": {
+    "content_sha256": "0743fdfa5615feb465c40a4d89b664020d9f68265f1ccc1db9e3df86282ad325",
+    "dataset_policy": "OWNER_ATTESTED_OFFLINE_RESEARCH_ONLY",
+    "dataset_version": "owner_behavior_validation_v2",
+    "distinct_local_dates": 21,
+    "earliest_event": "2026-08-26T22:37:24.943549+00:00",
+    "event_count": 373,
+    "latest_event": "2026-09-15T14:21:02.723553+00:00",
+    "manifest_checksum": "4833f2652e9cc2a1fcc213cf6f52ef5ab54e34fb954f2a1d092a9e84a96ce98a",
+    "manifest_path": "discovery\\owner_behavior_approved_manifest.v2.json",
+    "operational_database_modified": false,
+    "previous_snapshot_checksum": "3153857468f6f41635ad07c4473eca15630e0b79ba9c5daf6a9aa944426258f4",
+    "previous_snapshot_metadata": "snapshots\\owner_behavior_validation_v1.metadata.json",
+    "production_provenance_modified": false,
+    "property_count": 1,
+    "row_count": 373,
+    "schema_version": "schedule_opportunity_events_schema_v1",
+    "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+  },
+  "total_event_count": 373
+}

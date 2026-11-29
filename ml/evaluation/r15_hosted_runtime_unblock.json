@@ -1,0 +1,25 @@
+{
+  "timestamp_utc": "2026-09-19T22:03:23.8883695Z",
+  "provider": "hosted_openai_compatible",
+  "model": "qwen/qwen3.8-27b",
+  "liveness": {
+    "status": 200
+  },
+  "readiness": {
+    "status": 0
+  },
+  "semantic_endpoint": {
+    "path": "/internal/v1/properties/{property_id}/assistant/semantic-plan",
+    "unauthenticated_status": 401,
+    "authenticated_status": 200
+  },
+  "hosted_provider_reached": true,
+  "strict_schema": true,
+  "assistant_semantic_plan_status": "LLM_AVAILABLE",
+  "intent": "ROOM_QUERY",
+  "safe_error_code": "",
+  "mutation_requested": false,
+  "mutation_executed": false,
+  "credential_exposed": false,
+  "reasoning_exposed": false
+}

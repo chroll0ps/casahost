@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "CASAHOST",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-v1",
+      "id": "esp",
+      "top": -15,
+      "left": -5,
+      "attrs": { "env": "arduino" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "kitchenLight",
+      "top": -20,
+      "left": 215,
+      "attrs": { "color": "white", "label": "Kitchen Light · RELAY ch3" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "currentLimit",
+      "top": 55,
+      "left": 155,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "chip-bme280",
+      "id": "kitchenEnvironment",
+      "top": 154.62,
+      "left": 216,
+      "attrs": { "temperature": "24", "humidity": "45" }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "kitchenGasSensor",
+      "top": 367.5,
+      "left": 218.2,
+      "attrs": { "ppm": "400", "threshold": "4.4" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "esp:D2", "currentLimit:1", "green", [ "h90" ] ],
+    [ "currentLimit:2", "kitchenLight:A", "green", [ "h35" ] ],
+    [ "kitchenLight:C", "esp:GND.1", "black", [ "h-100", "v90" ] ],
+    [ "kitchenEnvironment:VCC", "esp:3V3", "red", [ "h-140", "v-90" ] ],
+    [ "kitchenEnvironment:GND", "esp:GND.1", "black", [ "h-160", "v-20" ] ],
+    [ "kitchenEnvironment:SDA", "esp:D21", "green", [ "h-120", "v-90" ] ],
+    [ "kitchenEnvironment:SCL", "esp:D22", "yellow", [ "h-100", "v-130" ] ],
+    [ "kitchenGasSensor:VCC", "esp:5V", "red", [ "h-180", "v-280" ] ],
+    [ "kitchenGasSensor:GND", "esp:GND.2", "black", [ "h-160", "v-230" ] ],
+    [ "kitchenGasSensor:AO", "esp:D34", "green", [ "h-120", "v-300" ] ]
+  ],
+  "serialMonitor": { "display": "always", "newline": "lf" },
+  "dependencies": {}
+}

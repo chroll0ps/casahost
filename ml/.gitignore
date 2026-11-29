@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+src/*.egg-info/
+artifacts/*
+!artifacts/.gitkeep
+snapshots/*
+!snapshots/.gitkeep
+features/*
+models/*
+mlruns/
+secrets/*

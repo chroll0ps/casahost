@@ -1,0 +1,8 @@
+.venv
+artifacts
+models
+mlruns
+tests
+__pycache__
+*.pyc
+.env

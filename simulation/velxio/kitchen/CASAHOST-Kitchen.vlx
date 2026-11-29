@@ -1,0 +1,325 @@
+{
+  "format": "velxio-project",
+  "version": 1,
+  "exportedAt": "2026-09-03T00:00:00.000Z",
+  "name": "CASAHOST Kitchen Controller",
+  "boards": [
+    {
+      "id": "esp",
+      "name": "Kitchen ESP32 DevKit V1",
+      "boardKind": "esp32",
+      "x": 80,
+      "y": 80,
+      "activeFileGroupId": "group-kitchen",
+      "languageMode": "arduino",
+      "serialBaudRate": 115200,
+      "libraries": [
+        "ArduinoJson",
+        "PubSubClient"
+      ]
+    }
+  ],
+  "fileGroups": {
+    "group-kitchen": [
+      {
+        "name": "sketch.ino",
+        "content": "/*\n * CASAHOST Kitchen Controller - native Velxio build\n *\n * This sketch intentionally contains only ESP32 firmware.  There is no Wokwi\n * custom-chip source in this file or in the ESP32 file group.\n *\n * Physical simulation adapter:\n *   - GPIO18: Kitchen Light (logical RELAY channel 3, active high)\n *   - GPIO35: native Velxio potentiometer (temperature, full ADC range)\n *   - GPIO32: native Velxio potentiometer (humidity, full ADC range)\n *   - GPIO34: native Velxio potentiometer (gas, full ADC range)\n *\n * The backend remains the authority for the device registry.  Sensor/device\n * keys are learned from the retained CONFIG payload at runtime.\n */\n\n#include <Arduino.h>\n#include <ArduinoJson.h>\n#include <PubSubClient.h>\n#include <WiFi.h>\n#include <WiFiClientSecure.h>\n\n// Simulation-only diagnostics. Keep both disabled for normal runs. Arduino\n// CLI can enable them with -DCASAHOST_VELXIO_SELF_TEST=1 or\n// -DCASAHOST_VELXIO_SERIAL_DIAGNOSTIC=1.\n#ifndef CASAHOST_VELXIO_SELF_TEST\n#define CASAHOST_VELXIO_SELF_TEST 0\n#endif\n\n#ifndef CASAHOST_VELXIO_SERIAL_DIAGNOSTIC\n#define CASAHOST_VELXIO_SERIAL_DIAGNOSTIC 0\n#endif\n\n#if __has_include(\"secrets.h\")\n#include \"secrets.h\"\n#else\n#define WIFI_SSID \"Velxio-GUEST\"\n#define WIFI_PASSWORD \"\"\n#define MQTT_HOST \"YOUR_HIVEMQ_HOST\"\n#define MQTT_PORT 8883\n#define MQTT_USERNAME \"YOUR_MQTT_USERNAME\"\n#define MQTT_PASSWORD \"YOUR_MQTT_PASSWORD\"\n#define MQTT_ROOT_CA \"\"\n#define MQTT_CLIENT_ID \"casahost-kitchen-velxio-test-01\"\n#endif\n\nnamespace {\n\nconstexpr char CONTROLLER_KEY[] =\n    \"ctrl_94180564249047b4bb019c0c1a13565c\";\n\n// GPIO18 is a free general-purpose output on the ESP32 DevKit V1. It avoids\n// GPIO2's boot-strapping role and does not overlap the sensor or UART pins.\nconstexpr uint8_t KITCHEN_LIGHT_GPIO = 18;\nconstexpr int KITCHEN_LIGHT_RELAY_CHANNEL = 3;\nconstexpr bool KITCHEN_LIGHT_ACTIVE_HIGH = true;\nconstexpr uint8_t TEMPERATURE_PIN = 35;\nconstexpr uint8_t HUMIDITY_PIN = 32;\nconstexpr uint8_t GAS_PIN = 34;\nconstexpr uint8_t LIGHT_PWM_CHANNEL = 0;\nconstexpr uint8_t PWM_BITS = 13;\nconstexpr uint32_t PWM_FREQUENCY = 5000;\nconstexpr uint32_t PWM_MAX = (1UL << PWM_BITS) - 1;\nconstexpr int ADC_MAX_VALUE = 4095;\n\nconstexpr size_t MAX_RUNTIME_DEVICES = 16;\nconstexpr unsigned long WIFI_RETRY_MS = 5000;\nconstexpr unsigned long MQTT_RETRY_MS = 5000;\nconstexpr unsigned long TELEMETRY_INTERVAL_MS = 5000;\nconstexpr unsigned long RECENT_COMMAND_TTL_MS = 120000;\nconstexpr size_t MAX_RECENT_COMMANDS = 64;\n\nstruct DeviceRuntime {\n  String deviceKey;\n  String deviceType;\n  String bindingType;\n  int bindingChannel = -1;\n  int outputPin = -1;\n  int analogPin = -1;\n  bool turnOn = false;\n  bool turnOff = false;\n  bool brightness = false;\n  bool temperature = false;\n  bool humidity = false;\n  bool gas = false;\n  bool powerOn = false;\n  uint8_t brightnessValue = 100;\n};\n\nstruct RuntimeSnapshot {\n  String deviceKey;\n  String deviceType;\n  bool powerOn = false;\n  uint8_t brightnessValue = 100;\n};\n\nstruct RecentCommand {\n  bool valid = false;\n  String requestId;\n  String deviceKey;\n  String capability;\n  String status;\n  String errorCode;\n  bool hasState = false;\n  bool powerOn = false;\n  uint8_t brightnessValue = 100;\n  unsigned long expiresAt = 0;\n};\n\nWiFiClientSecure tlsClient;\nPubSubClient mqttClient(tlsClient);\n\nDeviceRuntime runtimeDevices[MAX_RUNTIME_DEVICES];\nsize_t runtimeDeviceCount = 0;\n\nString configTopic;\nString commandTopic;\nString ackTopic;\nString availabilityTopic;\n\nDeviceRuntime* environmentDevice = nullptr;\nDeviceRuntime* gasDevice = nullptr;\n\nlong appliedConfigVersion = 0;\nlong bootSyncConfigVersion = 0;\nbool configReady = false;\nbool environmentReady = false;\nbool gasReady = false;\nbool wifiAnnounced = false;\nbool kitchenLightReady = false;\nbool kitchenLightPwmAttached = false;\nunsigned long lastWifiAttempt = 0;\nunsigned long lastMqttAttempt = 0;\nunsigned long lastEnvironmentTelemetry = 0;\nunsigned long lastGasTelemetry = 0;\nRecentCommand recentCommands[MAX_RECENT_COMMANDS];\nsize_t recentCommandCursor = 0;\n\nvoid publishCommandAck(const char* requestId, const char* deviceKey,\n                       const char* status, const char* errorCode);\nvoid publishLightState(const DeviceRuntime& device, const char* requestId,\n                       const char* reason);\n\nstruct RelayOutputMapping {\n  int channel;\n  uint8_t gpio;\n};\n\nconstexpr RelayOutputMapping RELAY_OUTPUTS[] = {\n    {KITCHEN_LIGHT_RELAY_CHANNEL, KITCHEN_LIGHT_GPIO},\n};\n\nint relayChannelToPin(const int channel) {\n  for (const RelayOutputMapping& mapping : RELAY_OUTPUTS) {\n    if (mapping.channel == channel) {\n      return mapping.gpio;\n    }\n  }\n  return -1;\n}\n\nint analogChannelToPin(const int channel) {\n  return channel == 2 ? GAS_PIN : -1;\n}\n\nbool equalsIgnoreCase(const String& value, const char* expected) {\n  return value.equalsIgnoreCase(expected);\n}\n\nbool hasCapability(const JsonArray& capabilities, const char* expected) {\n  for (JsonVariant capability : capabilities) {\n    const char* code = capability.as<const char*>();\n    if (code != nullptr && String(code).equalsIgnoreCase(expected)) {\n      return true;\n    }\n  }\n  return false;\n}\n\nDeviceRuntime* findDevice(const String& key) {\n  for (size_t i = 0; i < runtimeDeviceCount; ++i) {\n    if (runtimeDevices[i].deviceKey == key) {\n      return &runtimeDevices[i];\n    }\n  }\n  return nullptr;\n}\n\nRecentCommand* findRecentCommand(const String& requestId) {\n  const unsigned long now = millis();\n  for (size_t i = 0; i < MAX_RECENT_COMMANDS; ++i) {\n    RecentCommand& recent = recentCommands[i];\n    if (!recent.valid) {\n      continue;\n    }\n    if (recent.expiresAt <= now) {\n      recent.valid = false;\n      continue;\n    }\n    if (recent.requestId == requestId) {\n      return &recent;\n    }\n  }\n  return nullptr;\n}\n\nRecentCommand& rememberRecentCommand(const String& requestId,\n                                     const String& deviceKey,\n                                     const String& capability,\n                                     const char* status,\n                                     const char* errorCode,\n                                     const DeviceRuntime* device) {\n  RecentCommand& recent = recentCommands[recentCommandCursor++ % MAX_RECENT_COMMANDS];\n  recent = RecentCommand{};\n  recent.valid = true;\n  recent.requestId = requestId;\n  recent.deviceKey = deviceKey;\n  recent.capability = capability;\n  recent.status = status == nullptr ? \"FAILED\" : status;\n  recent.errorCode = errorCode == nullptr ? \"\" : errorCode;\n  recent.expiresAt = millis() + RECENT_COMMAND_TTL_MS;\n  if (device != nullptr) {\n    recent.hasState = true;\n    recent.powerOn = device->powerOn;\n    recent.brightnessValue = device->brightnessValue;\n  }\n  return recent;\n}\n\nvoid replayRecentCommand(const RecentCommand& recent) {\n  publishCommandAck(recent.requestId.c_str(), recent.deviceKey.c_str(),\n                    recent.status.c_str(),\n                    recent.errorCode.length() == 0 ? nullptr : recent.errorCode.c_str());\n  if (recent.hasState && recent.status.equalsIgnoreCase(\"SUCCESS\")) {\n    DeviceRuntime* device = findDevice(recent.deviceKey);\n    if (device != nullptr) {\n      const bool currentPower = device->powerOn;\n      const uint8_t currentBrightness = device->brightnessValue;\n      device->powerOn = recent.powerOn;\n      device->brightnessValue = recent.brightnessValue;\n      publishLightState(*device, recent.requestId.c_str(), \"COMMAND\");\n      device->powerOn = currentPower;\n      device->brightnessValue = currentBrightness;\n    }\n  }\n}\n\nconst RuntimeSnapshot* findSnapshot(\n    RuntimeSnapshot* snapshots,\n    const size_t count,\n    const String& key\n) {\n  for (size_t i = 0; i < count; ++i) {\n    if (snapshots[i].deviceKey == key) {\n      return &snapshots[i];\n    }\n  }\n  return nullptr;\n}\n\nbool detachKitchenLightPwm() {\n  if (!kitchenLightPwmAttached) {\n    return true;\n  }\n#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3\n  const bool detached = ledcDetach(KITCHEN_LIGHT_GPIO);\n#else\n  ledcDetachPin(KITCHEN_LIGHT_GPIO);\n  const bool detached = true;\n#endif\n  if (detached) {\n    kitchenLightPwmAttached = false;\n  }\n  return detached;\n}\n\nbool attachKitchenLightPwm() {\n  if (kitchenLightPwmAttached) {\n    return true;\n  }\n#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3\n  kitchenLightPwmAttached = ledcAttach(\n      KITCHEN_LIGHT_GPIO, PWM_FREQUENCY, PWM_BITS);\n#else\n  const double configuredFrequency = ledcSetup(\n      LIGHT_PWM_CHANNEL, PWM_FREQUENCY, PWM_BITS);\n  kitchenLightPwmAttached = configuredFrequency > 0.0 &&\n      ledcAttachPin(KITCHEN_LIGHT_GPIO, LIGHT_PWM_CHANNEL);\n#endif\n  return kitchenLightPwmAttached;\n}\n\nbool writeKitchenLightPwm(const uint32_t duty) {\n#if defined(ESP_ARDUINO_VERSION_MAJOR) && ESP_ARDUINO_VERSION_MAJOR >= 3\n  return ledcWrite(KITCHEN_LIGHT_GPIO, duty);\n#else\n  return ledcWrite(LIGHT_PWM_CHANNEL, duty);\n#endif\n}\n\n// The only function that drives the simulated Kitchen Light. Digital ON/OFF\n// endpoints use a detached GPIO output so Velxio sees a stable HIGH/LOW level;\n// intermediate brightness continues to use ESP32 LEDC PWM.\nbool setKitchenLight(const bool on, const uint8_t brightness = 100) {\n  const bool effectiveOn = on && brightness > 0;\n  const bool usePwm = effectiveOn && brightness < 100;\n\n  if (usePwm) {\n    if (!attachKitchenLightPwm()) {\n      Serial.println(\"[KITCHEN] light output failed: PWM attach\");\n      return false;\n    }\n\n    const uint32_t activeDuty =\n        (static_cast<uint32_t>(brightness) * PWM_MAX) / 100U;\n    const uint32_t physicalDuty = KITCHEN_LIGHT_ACTIVE_HIGH\n        ? activeDuty\n        : PWM_MAX - activeDuty;\n    if (!writeKitchenLightPwm(physicalDuty)) {\n      (void)detachKitchenLightPwm();\n      pinMode(KITCHEN_LIGHT_GPIO, OUTPUT);\n      digitalWrite(KITCHEN_LIGHT_GPIO,\n          KITCHEN_LIGHT_ACTIVE_HIGH ? LOW : HIGH);\n      Serial.println(\"[KITCHEN] light output failed: PWM write\");\n      return false;\n    }\n  } else {\n    if (!detachKitchenLightPwm()) {\n      Serial.println(\"[KITCHEN] light output failed: PWM detach\");\n      return false;\n    }\n    pinMode(KITCHEN_LIGHT_GPIO, OUTPUT);\n    const bool driveActive = effectiveOn;\n    const uint8_t physicalLevel = (driveActive == KITCHEN_LIGHT_ACTIVE_HIGH)\n        ? HIGH\n        : LOW;\n    digitalWrite(KITCHEN_LIGHT_GPIO, physicalLevel);\n  }\n\n  Serial.print(\"[KITCHEN] logical state=\");\n  Serial.print(effectiveOn ? \"ON\" : \"OFF\");\n  Serial.print(\" gpio=\");\n  Serial.print(KITCHEN_LIGHT_GPIO);\n  Serial.print(\" physical level=\");\n  if (usePwm) {\n    Serial.print(KITCHEN_LIGHT_ACTIVE_HIGH ? \"PWM_ACTIVE_HIGH\" : \"PWM_ACTIVE_LOW\");\n  } else {\n    const bool activeLevel = effectiveOn;\n    Serial.print((activeLevel == KITCHEN_LIGHT_ACTIVE_HIGH) ? \"HIGH\" : \"LOW\");\n  }\n  Serial.print(\" brightness=\");\n  Serial.println(effectiveOn ? brightness : 0);\n  return true;\n}\n\nbool initializeKitchenLightOutput() {\n  kitchenLightReady = setKitchenLight(false, 100);\n  Serial.print(\"[KITCHEN] light output initialization=\");\n  Serial.println(kitchenLightReady ? \"READY / OFF\" : \"FAILED\");\n  return kitchenLightReady;\n}\n\n#if CASAHOST_VELXIO_SELF_TEST\nvoid runKitchenLightSelfTest() {\n  Serial.println(\"[KITCHEN_SELF_TEST] GPIO/LED ON pulse\");\n  if (!setKitchenLight(true, 100)) {\n    Serial.println(\"[KITCHEN_SELF_TEST] ON failed\");\n    return;\n  }\n  delay(400);\n  Serial.println(\"[KITCHEN_SELF_TEST] GPIO/LED OFF\");\n  if (!setKitchenLight(false, 100)) {\n    Serial.println(\"[KITCHEN_SELF_TEST] OFF failed\");\n  }\n  delay(100);\n}\n#endif\n\n#if CASAHOST_VELXIO_SERIAL_DIAGNOSTIC\nvoid serviceKitchenLightSerialDiagnostic() {\n  if (Serial.available() <= 0) {\n    return;\n  }\n  String command = Serial.readStringUntil('\\n');\n  command.trim();\n  if (command.equalsIgnoreCase(\"LIGHT ON\")) {\n    Serial.println(\"[KITCHEN_DIAGNOSTIC] direct LIGHT ON\");\n    (void)setKitchenLight(true, 100);\n  } else if (command.equalsIgnoreCase(\"LIGHT OFF\")) {\n    Serial.println(\"[KITCHEN_DIAGNOSTIC] direct LIGHT OFF\");\n    (void)setKitchenLight(false, 100);\n  }\n}\n#endif\n\nbool buildRuntimeRegistry(JsonObject root) {\n  JsonArray configuredDevices = root[\"devices\"].as<JsonArray>();\n  if (configuredDevices.isNull()) {\n    return false;\n  }\n\n  RuntimeSnapshot previous[MAX_RUNTIME_DEVICES];\n  const size_t previousCount = runtimeDeviceCount;\n  for (size_t i = 0; i < previousCount; ++i) {\n    previous[i].deviceKey = runtimeDevices[i].deviceKey;\n    previous[i].deviceType = runtimeDevices[i].deviceType;\n    previous[i].powerOn = runtimeDevices[i].powerOn;\n    previous[i].brightnessValue = runtimeDevices[i].brightnessValue;\n  }\n\n  runtimeDeviceCount = 0;\n  environmentDevice = nullptr;\n  gasDevice = nullptr;\n\n  for (JsonObject configured : configuredDevices) {\n    if (runtimeDeviceCount >= MAX_RUNTIME_DEVICES) {\n      break;\n    }\n\n    const char* key = configured[\"deviceKey\"] | \"\";\n    const char* type = configured[\"deviceType\"] | \"\";\n    if (key[0] == '\\0' || type[0] == '\\0') {\n      continue;\n    }\n\n    DeviceRuntime& device = runtimeDevices[runtimeDeviceCount++];\n    device = DeviceRuntime{};\n    device.deviceKey = key;\n    device.deviceType = type;\n\n    JsonObject binding = configured[\"binding\"].as<JsonObject>();\n    device.bindingType = binding[\"bindingType\"] | \"\";\n    JsonObject bindingConfig = binding[\"bindingConfig\"].as<JsonObject>();\n    device.bindingChannel = bindingConfig[\"channel\"] | -1;\n\n    JsonArray capabilities = configured[\"capabilities\"].as<JsonArray>();\n    device.turnOn = hasCapability(capabilities, \"TURN_ON\");\n    device.turnOff = hasCapability(capabilities, \"TURN_OFF\");\n    device.brightness = hasCapability(capabilities, \"SET_BRIGHTNESS\");\n    device.temperature = hasCapability(capabilities, \"READ_TEMPERATURE\");\n    device.humidity = hasCapability(capabilities, \"READ_HUMIDITY\");\n    device.gas = hasCapability(capabilities, \"READ_GAS\");\n\n    const RuntimeSnapshot* old = findSnapshot(previous, previousCount, device.deviceKey);\n    if (old != nullptr && old->deviceType.equalsIgnoreCase(device.deviceType)) {\n      device.powerOn = old->powerOn;\n      device.brightnessValue = old->brightnessValue;\n    }\n\n    if (equalsIgnoreCase(device.deviceType, \"LIGHT\")) {\n      const bool relayBinding = equalsIgnoreCase(device.bindingType, \"RELAY\");\n      device.outputPin = relayBinding\n          ? relayChannelToPin(device.bindingChannel)\n          : -1;\n      if (device.outputPin != KITCHEN_LIGHT_GPIO || !kitchenLightReady) {\n        Serial.print(\"[CONFIG] Kitchen Light mapping rejected channel=\");\n        Serial.print(device.bindingChannel);\n        Serial.print(\" binding=\");\n        Serial.print(device.bindingType);\n        Serial.print(\" expected=RELAY/\");\n        Serial.print(KITCHEN_LIGHT_RELAY_CHANNEL);\n        Serial.print(\" -> GPIO\");\n        Serial.println(KITCHEN_LIGHT_GPIO);\n        device.outputPin = -1;\n      } else if (!setKitchenLight(device.powerOn, device.brightnessValue)) {\n        Serial.println(\"[CONFIG] Kitchen Light state could not be applied\");\n        device.outputPin = -1;\n      }\n    } else if (equalsIgnoreCase(device.deviceType, \"TEMPERATURE_SENSOR\") &&\n               (device.temperature || device.humidity)) {\n      // The logical CONFIG remains unchanged.  Velxio's native interactive\n      // potentiometers provide the temperature/humidity adapter inputs.\n      environmentDevice = &device;\n    } else if (equalsIgnoreCase(device.deviceType, \"GAS_SENSOR\") && device.gas) {\n      device.analogPin = analogChannelToPin(device.bindingChannel);\n      gasDevice = &device;\n    }\n\n    Serial.print(\"[CONFIG] device=\");\n    Serial.print(device.deviceKey);\n    Serial.print(\" type=\");\n    Serial.print(device.deviceType);\n    Serial.print(\" binding=\");\n    Serial.print(device.bindingType);\n    Serial.print(\" channel=\");\n    Serial.print(device.bindingChannel);\n    Serial.print(\" outputPin=\");\n    Serial.print(device.outputPin);\n    Serial.print(\" analogPin=\");\n    Serial.println(device.analogPin);\n  }\n\n  Serial.print(\"[CONFIG] runtimeDevices=\");\n  Serial.println(runtimeDeviceCount);\n  return runtimeDeviceCount > 0;\n}\n\nvoid initializeSensors() {\n  environmentReady = false;\n  gasReady = false;\n  lastEnvironmentTelemetry = 0;\n  lastGasTelemetry = 0;\n\n  if (environmentDevice != nullptr) {\n    // Velxio exposes potentiometer outputs as the full ESP32 ADC range.\n    // Selecting 12-bit resolution keeps the control range 0..4095 and\n    // prevents the engineering values from being compressed to ~0..10.\n    analogReadResolution(12);\n    pinMode(TEMPERATURE_PIN, INPUT);\n    pinMode(HUMIDITY_PIN, INPUT);\n    environmentReady = true;\n    Serial.print(\"[TELEMETRY] analogue environment inputs ready temperature GPIO=\");\n    Serial.print(TEMPERATURE_PIN);\n    Serial.print(\" humidity GPIO=\");\n    Serial.println(HUMIDITY_PIN);\n  } else {\n    Serial.println(\"[TELEMETRY] no configured temperature/humidity device\");\n  }\n\n  if (gasDevice != nullptr && gasDevice->analogPin >= 0) {\n    analogReadResolution(12);\n    pinMode(gasDevice->analogPin, INPUT);\n    gasReady = true;\n    Serial.print(\"[TELEMETRY] gas input ready GPIO=\");\n    Serial.println(gasDevice->analogPin);\n  } else {\n    Serial.println(\"[TELEMETRY] no configured gas input\");\n  }\n}\n\nString deviceStateTopic(const String& key) {\n  return String(\"casahost/v1/controllers/\") + CONTROLLER_KEY +\n      \"/devices/\" + key + \"/state\";\n}\n\nString deviceTelemetryTopic(const String& key) {\n  return String(\"casahost/v1/controllers/\") + CONTROLLER_KEY +\n      \"/devices/\" + key + \"/telemetry\";\n}\n\nvoid publishAvailability(const char* status) {\n  StaticJsonDocument<256> document;\n  document[\"controllerKey\"] = CONTROLLER_KEY;\n  document[\"status\"] = status;\n  document[\"protocolVersion\"] = \"1\";\n  String payload;\n  serializeJson(document, payload);\n  mqttClient.publish(availabilityTopic.c_str(), payload.c_str(), true);\n  Serial.print(\"[MQTT] availability=\");\n  Serial.println(status);\n}\n\nvoid publishConfigAck(long version, const char* status, const char* errorCode) {\n  StaticJsonDocument<384> document;\n  document[\"controllerKey\"] = CONTROLLER_KEY;\n  document[\"configurationVersion\"] = version;\n  document[\"status\"] = status;\n  document[\"errorCode\"] = errorCode;\n  document[\"protocolVersion\"] = \"1\";\n  String payload;\n  serializeJson(document, payload);\n  const String topic = configTopic + \"/ack\";\n  mqttClient.publish(topic.c_str(), payload.c_str(), false);\n  Serial.print(\"[CONFIG] ACK \");\n  Serial.print(status);\n  Serial.print(\" v\");\n  Serial.println(version);\n}\n\nvoid publishCommandAck(\n    const char* requestId,\n    const char* deviceKey,\n    const char* status,\n    const char* errorCode\n) {\n  StaticJsonDocument<512> document;\n  document[\"requestId\"] = requestId;\n  document[\"deviceKey\"] = deviceKey;\n  document[\"status\"] = status;\n  document[\"errorCode\"] = errorCode;\n  document[\"protocolVersion\"] = \"1\";\n  String payload;\n  serializeJson(document, payload);\n  mqttClient.publish(ackTopic.c_str(), payload.c_str(), false);\n  Serial.print(\"[ACK] \");\n  Serial.print(status);\n  Serial.print(\" requestId=\");\n  Serial.println(requestId);\n}\n\nvoid publishLightState(\n    const DeviceRuntime& device,\n    const char* requestId,\n    const char* reason\n) {\n  StaticJsonDocument<384> document;\n  document[\"deviceKey\"] = device.deviceKey;\n  if (requestId != nullptr && requestId[0] != '\\0') {\n    document[\"requestId\"] = requestId;\n  }\n  if (reason != nullptr && reason[0] != '\\0') {\n    document[\"stateReason\"] = reason;\n  }\n  JsonObject state = document.createNestedObject(\"state\");\n  state[\"power\"] = device.powerOn ? \"ON\" : \"OFF\";\n  state[\"brightness\"] = device.brightnessValue;\n  document[\"protocolVersion\"] = \"1\";\n  String payload;\n  serializeJson(document, payload);\n  const String topic = deviceStateTopic(device.deviceKey);\n  if (!mqttClient.publish(topic.c_str(), payload.c_str(), true)) {\n    Serial.println(\"[STATE] publish failed\");\n    return;\n  }\n  Serial.print(\"[STATE] \");\n  Serial.print(reason == nullptr ? \"UNKNOWN\" : reason);\n  Serial.print(\" power=\");\n  Serial.print(device.powerOn ? \"ON\" : \"OFF\");\n  Serial.print(\" brightness=\");\n  Serial.print(device.brightnessValue);\n  Serial.print(\" requestId=\");\n  Serial.println(requestId == nullptr ? \"NONE\" : requestId);\n}\n\nvoid publishBootSync() {\n  if (!configReady || !mqttClient.connected() ||\n      bootSyncConfigVersion == appliedConfigVersion) {\n    return;\n  }\n\n  Serial.println(\"[BOOT_SYNC] publishing actual actuator state\");\n  for (size_t i = 0; i < runtimeDeviceCount; ++i) {\n    DeviceRuntime& device = runtimeDevices[i];\n    if (equalsIgnoreCase(device.deviceType, \"LIGHT\") && device.outputPin >= 0) {\n      // Deliberately no requestId: a controller reboot/reconnect cannot carry\n      // an old command's causal identity into a reconciliation snapshot.\n      publishLightState(device, nullptr, \"BOOT_SYNC\");\n    }\n  }\n  bootSyncConfigVersion = appliedConfigVersion;\n}\n\nvoid publishEnvironmentTelemetry() {\n  if (!configReady || !mqttClient.connected() || !environmentReady || environmentDevice == nullptr) {\n    return;\n  }\n  const unsigned long now = millis();\n  if (lastEnvironmentTelemetry != 0 && now - lastEnvironmentTelemetry < TELEMETRY_INTERVAL_MS) {\n    return;\n  }\n\n  const int temperatureRaw = analogRead(TEMPERATURE_PIN);\n  const int humidityRaw = analogRead(HUMIDITY_PIN);\n  const int boundedTemperature = temperatureRaw < 0 ? 0 : (temperatureRaw > ADC_MAX_VALUE ? ADC_MAX_VALUE : temperatureRaw);\n  const int boundedHumidity = humidityRaw < 0 ? 0 : (humidityRaw > ADC_MAX_VALUE ? ADC_MAX_VALUE : humidityRaw);\n  // Native Velxio potentiometers are interactive simulator controls. Their\n  // values are sampled through real ESP32 ADC inputs and adapted to the same\n  // CASAHOST temperature (0..50 C) and humidity (0..100 %) fields.\n  const float temperature = static_cast<float>(boundedTemperature) * 50.0f / static_cast<float>(ADC_MAX_VALUE);\n  const float humidity = static_cast<float>(boundedHumidity) * 100.0f / static_cast<float>(ADC_MAX_VALUE);\n\n  StaticJsonDocument<384> document;\n  document[\"deviceKey\"] = environmentDevice->deviceKey;\n  JsonObject telemetry = document.createNestedObject(\"telemetry\");\n  if (environmentDevice->temperature) {\n    telemetry[\"temperature\"] = temperature;\n  }\n  if (environmentDevice->humidity) {\n    telemetry[\"humidity\"] = humidity;\n  }\n  document[\"protocolVersion\"] = \"1\";\n  String payload;\n  serializeJson(document, payload);\n  if (!mqttClient.publish(deviceTelemetryTopic(environmentDevice->deviceKey).c_str(), payload.c_str(), false)) {\n    Serial.println(\"[TELEMETRY] environment publish failed\");\n    return;\n  }\n  lastEnvironmentTelemetry = now;\n  Serial.print(\"[TELEMETRY] temperature=\");\n  Serial.print(temperature, 2);\n  Serial.print(\" humidity=\");\n  Serial.println(humidity, 2);\n}\n\nvoid publishGasTelemetry() {\n  if (!configReady || !mqttClient.connected() || !gasReady || gasDevice == nullptr) {\n    return;\n  }\n  const unsigned long now = millis();\n  if (lastGasTelemetry != 0 && now - lastGasTelemetry < TELEMETRY_INTERVAL_MS) {\n    return;\n  }\n\n  const int raw = analogRead(gasDevice->analogPin);\n  const int bounded = raw < 0 ? 0 : (raw > ADC_MAX_VALUE ? ADC_MAX_VALUE : raw);\n  const uint8_t percent = static_cast<uint8_t>((static_cast<long>(bounded) * 100L + (ADC_MAX_VALUE / 2)) / ADC_MAX_VALUE);\n\n  StaticJsonDocument<256> document;\n  document[\"deviceKey\"] = gasDevice->deviceKey;\n  JsonObject telemetry = document.createNestedObject(\"telemetry\");\n  telemetry[\"gasLevelPercent\"] = percent;\n  document[\"protocolVersion\"] = \"1\";\n  String payload;\n  serializeJson(document, payload);\n  if (!mqttClient.publish(deviceTelemetryTopic(gasDevice->deviceKey).c_str(), payload.c_str(), false)) {\n    Serial.println(\"[TELEMETRY] gas publish failed\");\n    return;\n  }\n  lastGasTelemetry = now;\n  Serial.print(\"[TELEMETRY] gasLevelPercent=\");\n  Serial.println(percent);\n}\n\nvoid handleConfig(const uint8_t* bytes, unsigned int length) {\n  StaticJsonDocument<8192> document;\n  if (deserializeJson(document, bytes, length)) {\n    configReady = false;\n    bootSyncConfigVersion = 0;\n    Serial.println(\"[CONFIG] invalid JSON\");\n    return;\n  }\n\n  JsonObject root = document.as<JsonObject>();\n  const char* incomingKey = root[\"controllerKey\"] | \"\";\n  const long version = root[\"configurationVersion\"] | 0L;\n\n  if (String(incomingKey) != CONTROLLER_KEY || version <= 0 || !buildRuntimeRegistry(root)) {\n    configReady = false;\n    bootSyncConfigVersion = 0;\n    publishConfigAck(version, \"REJECTED\", \"INVALID_CONFIGURATION\");\n    return;\n  }\n\n  initializeSensors();\n  appliedConfigVersion = version;\n  configReady = true;\n  publishConfigAck(appliedConfigVersion, \"APPLIED\", nullptr);\n  publishAvailability(\"ONLINE\");\n  if (mqttClient.subscribe(commandTopic.c_str(), 1)) {\n    Serial.println(\"[BOOT] command subscription active\");\n  }\n  Serial.println(\"[BOOT] READY\");\n  publishBootSync();\n}\n\nvoid handleCommand(const uint8_t* bytes, unsigned int length) {\n  StaticJsonDocument<2048> document;\n  if (deserializeJson(document, bytes, length)) {\n    Serial.println(\"[COMMAND] invalid JSON\");\n    publishCommandAck(nullptr, nullptr, \"REJECTED\", \"MALFORMED_COMMAND\");\n    return;\n  }\n\n  const char* requestId = document[\"requestId\"] | \"\";\n  const char* deviceKey = document[\"deviceKey\"] | \"\";\n  const char* capability = document[\"capabilityCode\"] | \"\";\n  if (requestId[0] == '\\0' || deviceKey[0] == '\\0' || capability[0] == '\\0') {\n    Serial.println(\"[COMMAND] malformed command\");\n    publishCommandAck(requestId, deviceKey, \"REJECTED\", \"MALFORMED_COMMAND\");\n    return;\n  }\n\n  const String request(requestId);\n  RecentCommand* duplicate = findRecentCommand(request);\n  if (duplicate != nullptr) {\n    Serial.print(\"[COMMAND] duplicate requestId=\");\n    Serial.println(request);\n    replayRecentCommand(*duplicate);\n    return;\n  }\n\n  DeviceRuntime* device = configReady ? findDevice(deviceKey) : nullptr;\n  if (device == nullptr || device->outputPin < 0) {\n    Serial.println(\"[KITCHEN] Light resolution/mapping failed; output not applied\");\n    publishCommandAck(requestId, deviceKey, \"REJECTED\", configReady ? \"DEVICE_NOT_CONFIGURED\" : \"CONTROLLER_NOT_READY\");\n    rememberRecentCommand(request, deviceKey, capability, \"REJECTED\",\n                          configReady ? \"DEVICE_NOT_CONFIGURED\" : \"CONTROLLER_NOT_READY\", nullptr);\n    return;\n  }\n\n  const String command(capability);\n  bool nextPowerOn = device->powerOn;\n  uint8_t nextBrightnessValue = device->brightnessValue;\n  if ((command.equalsIgnoreCase(\"TURN_ON\") && !device->turnOn) ||\n      (command.equalsIgnoreCase(\"TURN_OFF\") && !device->turnOff) ||\n      (command.equalsIgnoreCase(\"SET_BRIGHTNESS\") && !device->brightness)) {\n    publishCommandAck(requestId, deviceKey, \"REJECTED\", \"UNSUPPORTED_CAPABILITY\");\n    rememberRecentCommand(request, deviceKey, capability, \"REJECTED\", \"UNSUPPORTED_CAPABILITY\", nullptr);\n    return;\n  }\n\n  if (command.equalsIgnoreCase(\"TURN_ON\")) {\n    if (nextBrightnessValue == 0) {\n      nextBrightnessValue = 100;\n    }\n    nextPowerOn = true;\n  } else if (command.equalsIgnoreCase(\"TURN_OFF\")) {\n    nextPowerOn = false;\n  } else if (command.equalsIgnoreCase(\"SET_BRIGHTNESS\")) {\n    JsonVariant value = document[\"parameters\"][\"brightness\"];\n    if (value.isNull() || !value.is<int>() || value.as<int>() < 0 || value.as<int>() > 100) {\n      publishCommandAck(requestId, deviceKey, \"REJECTED\", \"INVALID_PARAMETER\");\n      rememberRecentCommand(request, deviceKey, capability, \"REJECTED\", \"INVALID_PARAMETER\", nullptr);\n      return;\n    }\n    nextBrightnessValue = static_cast<uint8_t>(value.as<int>());\n    nextPowerOn = nextBrightnessValue > 0;\n  } else {\n    publishCommandAck(requestId, deviceKey, \"REJECTED\", \"UNSUPPORTED_CAPABILITY\");\n    rememberRecentCommand(request, deviceKey, capability, \"REJECTED\", \"UNSUPPORTED_CAPABILITY\", nullptr);\n    return;\n  }\n\n  Serial.print(\"[KITCHEN] device resolved: LIGHT channel=\");\n  Serial.print(device->bindingChannel);\n  Serial.print(\" gpio=\");\n  Serial.print(KITCHEN_LIGHT_GPIO);\n  Serial.print(\" operation=\");\n  Serial.println(command);\n  if (!setKitchenLight(nextPowerOn, nextBrightnessValue)) {\n    publishCommandAck(requestId, deviceKey, \"REJECTED\", \"OUTPUT_APPLY_FAILED\");\n    rememberRecentCommand(request, deviceKey, capability,\n                          \"REJECTED\", \"OUTPUT_APPLY_FAILED\", nullptr);\n    return;\n  }\n\n  // Canonical software state advances only after the output driver succeeds.\n  device->powerOn = nextPowerOn;\n  device->brightnessValue = nextBrightnessValue;\n  publishCommandAck(requestId, deviceKey, \"SUCCESS\", nullptr);\n  publishLightState(*device, requestId, \"COMMAND\");\n  rememberRecentCommand(request, deviceKey, capability, \"SUCCESS\", nullptr, device);\n}\n\nvoid mqttCallback(char* topic, uint8_t* bytes, unsigned int length) {\n  const String incoming(topic);\n  if (incoming == configTopic) {\n    Serial.println(\"[CONFIG] retained/config received\");\n    handleConfig(bytes, length);\n  } else if (incoming == commandTopic) {\n    handleCommand(bytes, length);\n  }\n}\n\nvoid connectWifi() {\n  if (WiFi.status() == WL_CONNECTED) {\n    return;\n  }\n  const unsigned long now = millis();\n  if (lastWifiAttempt != 0 && now - lastWifiAttempt < WIFI_RETRY_MS) {\n    return;\n  }\n  lastWifiAttempt = now;\n  Serial.print(\"[WiFi] connecting to \");\n  Serial.println(WIFI_SSID);\n  WiFi.mode(WIFI_STA);\n  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);\n}\n\nvoid connectMqtt() {\n  if (WiFi.status() != WL_CONNECTED || mqttClient.connected()) {\n    return;\n  }\n  const unsigned long now = millis();\n  if (lastMqttAttempt != 0 && now - lastMqttAttempt < MQTT_RETRY_MS) {\n    return;\n  }\n  lastMqttAttempt = now;\n\n  const String offlinePayload = String(\"{\\\"controllerKey\\\":\\\"\") + CONTROLLER_KEY +\n      \"\\\",\\\"status\\\":\\\"OFFLINE\\\",\\\"protocolVersion\\\":\\\"1\\\"}\";\n  Serial.println(\"[MQTT] TLS connecting\");\n  if (!mqttClient.connect(MQTT_CLIENT_ID, MQTT_USERNAME, MQTT_PASSWORD,\n                          availabilityTopic.c_str(), 1, true,\n                          offlinePayload.c_str())) {\n    Serial.print(\"[MQTT] connect failed state=\");\n    Serial.println(mqttClient.state());\n    return;\n  }\n\n  Serial.println(\"[MQTT] connected\");\n  // Preserve actuator state in RAM across a broker reconnect.  CONFIG will\n  // rebuild the registry and copy matching keys before BOOT_SYNC is sent.\n  configReady = false;\n  bootSyncConfigVersion = 0;\n  if (mqttClient.subscribe(configTopic.c_str(), 1)) {\n    Serial.println(\"[MQTT] waiting for retained CONFIG\");\n  }\n}\n\n} // namespace\n\nvoid setup() {\n  Serial.begin(115200);\n  delay(300);\n  Serial.println();\n  Serial.println(\"[BOOT] CASAHOST Kitchen Controller / Velxio\");\n  Serial.print(\"[BOOT] controller=\");\n  Serial.println(CONTROLLER_KEY);\n\n  if (!initializeKitchenLightOutput()) {\n    Serial.println(\"[BOOT] Kitchen Light GPIO initialization failed\");\n  }\n#if CASAHOST_VELXIO_SELF_TEST\n  runKitchenLightSelfTest();\n#endif\n\n  configTopic = String(\"casahost/v1/controllers/\") + CONTROLLER_KEY + \"/config\";\n  commandTopic = String(\"casahost/v1/controllers/\") + CONTROLLER_KEY + \"/commands\";\n  ackTopic = String(\"casahost/v1/controllers/\") + CONTROLLER_KEY + \"/ack\";\n  availabilityTopic = String(\"casahost/v1/controllers/\") + CONTROLLER_KEY + \"/availability\";\n\n  if (strlen(MQTT_ROOT_CA) > 0) {\n    tlsClient.setCACert(MQTT_ROOT_CA);\n    Serial.println(\"[MQTT] TLS certificate verification enabled\");\n  } else {\n    tlsClient.setInsecure();\n    Serial.println(\"[MQTT] TLS active; verification disabled for Velxio simulation\");\n  }\n  mqttClient.setServer(MQTT_HOST, MQTT_PORT);\n  mqttClient.setCallback(mqttCallback);\n  mqttClient.setBufferSize(8192);\n  mqttClient.setKeepAlive(60);\n  // A failed TLS handshake must not monopolize the main loop for the full\n  // command TTL.  PubSubClient reconnect is synchronous, so keep its bounded\n  // socket wait short and let the millis()-based retry state machine try\n  // again while the loop continues servicing the actuator.\n  mqttClient.setSocketTimeout(5);\n  connectWifi();\n}\n\nvoid loop() {\n#if CASAHOST_VELXIO_SERIAL_DIAGNOSTIC\n  serviceKitchenLightSerialDiagnostic();\n#endif\n  connectWifi();\n  if (WiFi.status() == WL_CONNECTED) {\n    if (!wifiAnnounced) {\n      Serial.print(\"[WiFi] connected IP=\");\n      Serial.println(WiFi.localIP());\n      wifiAnnounced = true;\n    }\n  } else {\n    wifiAnnounced = false;\n  }\n\n  connectMqtt();\n  if (mqttClient.connected()) {\n    mqttClient.loop();\n  }\n  publishEnvironmentTelemetry();\n  publishGasTelemetry();\n  delay(10);\n}\n",
+        "updatedAt": "2026-09-21T12:44:20.598Z"
+      },
+      {
+        "name": "secrets.example.h",
+        "content": "#pragma once\n\n// Copy to secrets.h in this folder before compiling.  Keep real credentials\n// local; secrets.h is ignored by the project.\n#define WIFI_SSID \"Velxio-GUEST\"\n#define WIFI_PASSWORD \"\"\n\n#define MQTT_HOST \"YOUR_HIVEMQ_HOST\"\n#define MQTT_PORT 8883\n#define MQTT_USERNAME \"YOUR_MQTT_USERNAME\"\n#define MQTT_PASSWORD \"YOUR_MQTT_PASSWORD\"\n\n// Optional HiveMQ Cloud CA.  Empty keeps TLS enabled with certificate\n// verification disabled for this local simulation only.\n#define MQTT_ROOT_CA \"\"\n#define MQTT_CLIENT_ID \"casahost-kitchen-velxio-test-01\"\n"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "kitchenLight",
+      "metadataId": "led",
+      "type": "led",
+      "x": 500,
+      "y": 150,
+      "properties": {
+        "color": "white",
+        "lightColor": "#ffffff",
+        "label": "KITCHEN LIGHT · GPIO18 · ACTIVE HIGH",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "currentLimit",
+      "metadataId": "resistor",
+      "type": "resistor",
+      "x": 390,
+      "y": 150,
+      "properties": {
+        "value": 220,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "kitchenTemperature",
+      "metadataId": "potentiometer",
+      "type": "potentiometer",
+      "x": 520,
+      "y": 330,
+      "properties": {
+        "min": 0,
+        "max": 1023,
+        "value": 491,
+        "step": 1,
+        "label": "TEMPERATURE · GPIO35",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "kitchenHumidity",
+      "metadataId": "potentiometer",
+      "type": "potentiometer",
+      "x": 520,
+      "y": 420,
+      "properties": {
+        "min": 0,
+        "max": 1023,
+        "value": 460,
+        "step": 1,
+        "label": "HUMIDITY · GPIO32",
+        "rotation": 0
+      }
+    },
+    {
+      "id": "kitchenGas",
+      "metadataId": "potentiometer",
+      "type": "potentiometer",
+      "x": 520,
+      "y": 510,
+      "properties": {
+        "min": 0,
+        "max": 1023,
+        "value": 409,
+        "step": 1,
+        "label": "GAS · GPIO34",
+        "rotation": 0
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "wire-light-gpio",
+      "start": {
+        "componentId": "esp",
+        "pinName": "D18",
+        "x": 214,
+        "y": 185.2
+      },
+      "end": {
+        "componentId": "currentLimit",
+        "pinName": "1",
+        "x": 390,
+        "y": 155.65
+      },
+      "waypoints": [],
+      "color": "#22c55e",
+      "signalType": "digital"
+    },
+    {
+      "id": "wire-light-resistor",
+      "start": {
+        "componentId": "currentLimit",
+        "pinName": "2",
+        "x": 448.8,
+        "y": 155.65
+      },
+      "end": {
+        "componentId": "kitchenLight",
+        "pinName": "A",
+        "x": 525,
+        "y": 192
+      },
+      "waypoints": [],
+      "color": "#22c55e",
+      "signalType": "digital"
+    },
+    {
+      "id": "wire-light-ground",
+      "start": {
+        "componentId": "kitchenLight",
+        "pinName": "C",
+        "x": 515,
+        "y": 192
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "GND.1",
+        "x": 214,
+        "y": 274.1
+      },
+      "waypoints": [],
+      "color": "#111827",
+      "signalType": "power-gnd"
+    },
+    {
+      "id": "wire-temperature-vcc",
+      "start": {
+        "componentId": "kitchenTemperature",
+        "pinName": "VCC",
+        "x": 569,
+        "y": 398.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 214,
+        "y": 286.8
+      },
+      "waypoints": [],
+      "color": "#ef4444",
+      "signalType": "power-vcc"
+    },
+    {
+      "id": "wire-temperature-sig",
+      "start": {
+        "componentId": "kitchenTemperature",
+        "pinName": "SIG",
+        "x": 559,
+        "y": 398.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "D35",
+        "x": 86.35,
+        "y": 159.8
+      },
+      "waypoints": [],
+      "color": "#2563eb",
+      "signalType": "analog"
+    },
+    {
+      "id": "wire-temperature-ground",
+      "start": {
+        "componentId": "kitchenTemperature",
+        "pinName": "GND",
+        "x": 549,
+        "y": 398.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "GND.2",
+        "x": 86.35,
+        "y": 274.1
+      },
+      "waypoints": [],
+      "color": "#111827",
+      "signalType": "power-gnd"
+    },
+    {
+      "id": "wire-humidity-vcc",
+      "start": {
+        "componentId": "kitchenHumidity",
+        "pinName": "VCC",
+        "x": 569,
+        "y": 488.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 214,
+        "y": 286.8
+      },
+      "waypoints": [],
+      "color": "#ef4444",
+      "signalType": "power-vcc"
+    },
+    {
+      "id": "wire-humidity-sig",
+      "start": {
+        "componentId": "kitchenHumidity",
+        "pinName": "SIG",
+        "x": 559,
+        "y": 488.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "D32",
+        "x": 86.35,
+        "y": 172.5
+      },
+      "waypoints": [],
+      "color": "#2563eb",
+      "signalType": "analog"
+    },
+    {
+      "id": "wire-humidity-ground",
+      "start": {
+        "componentId": "kitchenHumidity",
+        "pinName": "GND",
+        "x": 549,
+        "y": 488.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "GND.2",
+        "x": 86.35,
+        "y": 274.1
+      },
+      "waypoints": [],
+      "color": "#111827",
+      "signalType": "power-gnd"
+    },
+    {
+      "id": "wire-gas-vcc",
+      "start": {
+        "componentId": "kitchenGas",
+        "pinName": "VCC",
+        "x": 569,
+        "y": 578.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "3V3",
+        "x": 214,
+        "y": 286.8
+      },
+      "waypoints": [],
+      "color": "#ef4444",
+      "signalType": "power-vcc"
+    },
+    {
+      "id": "wire-gas-sig",
+      "start": {
+        "componentId": "kitchenGas",
+        "pinName": "SIG",
+        "x": 559,
+        "y": 578.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "D34",
+        "x": 86.35,
+        "y": 147.1
+      },
+      "waypoints": [],
+      "color": "#2563eb",
+      "signalType": "analog"
+    },
+    {
+      "id": "wire-gas-ground",
+      "start": {
+        "componentId": "kitchenGas",
+        "pinName": "GND",
+        "x": 549,
+        "y": 578.5
+      },
+      "end": {
+        "componentId": "esp",
+        "pinName": "GND.2",
+        "x": 86.35,
+        "y": 274.1
+      },
+      "waypoints": [],
+      "color": "#111827",
+      "signalType": "power-gnd"
+    }
+  ],
+  "activeBoardId": "esp"
+}

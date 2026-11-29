@@ -1,0 +1,152 @@
+{
+  "approval_required": true,
+  "group_count": 4,
+  "groups": [
+    {
+      "automation_generated_count": 12,
+      "burst_rows": 30,
+      "capability": "SET_POSITION",
+      "controller_physical_source": "SIMULATOR",
+      "controller_type": "RASPBERRY_PI",
+      "data_environments": [
+        "DEVELOPMENT",
+        "UNKNOWN"
+      ],
+      "device_id_pseudo": "dev_234e4cf9c662efc3786934a0",
+      "device_name": "Curtain",
+      "device_type": "CURTAIN",
+      "distinct_local_dates": 18,
+      "failed_direct_manual_commands": 13,
+      "first_requested_at_utc": "2026-08-26T23:55:20.085289Z",
+      "group_id": "rev_a74c2ec70ca9a106fc3d8ee7",
+      "known_test_script_indicators": [],
+      "last_requested_at_utc": "2026-09-15T10:33:34.612510Z",
+      "physical_sources": [
+        "UNKNOWN"
+      ],
+      "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+      "property_timezone": "Africa/Casablanca",
+      "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+      "scene_generated_count": 45,
+      "schedule_generated_count": 9,
+      "successful_direct_manual_commands": 155,
+      "total_commands": 213,
+      "typical_local_hours": [
+        0,
+        6,
+        2,
+        10
+      ]
+    },
+    {
+      "automation_generated_count": 0,
+      "burst_rows": 0,
+      "capability": "TURN_ON",
+      "controller_physical_source": "SIMULATOR",
+      "controller_type": "RASPBERRY_PI",
+      "data_environments": [
+        "UNKNOWN"
+      ],
+      "device_id_pseudo": "dev_384472c6c138bb5b02939423",
+      "device_name": "lights",
+      "device_type": "LIGHT",
+      "distinct_local_dates": 17,
+      "failed_direct_manual_commands": 19,
+      "first_requested_at_utc": "2026-08-26T21:41:28.087082Z",
+      "group_id": "rev_e69bb5c3f7cf0f710d3da9e5",
+      "known_test_script_indicators": [],
+      "last_requested_at_utc": "2026-09-15T10:31:59.093333Z",
+      "physical_sources": [
+        "UNKNOWN"
+      ],
+      "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+      "property_timezone": "Africa/Casablanca",
+      "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+      "scene_generated_count": 0,
+      "schedule_generated_count": 0,
+      "successful_direct_manual_commands": 152,
+      "total_commands": 171,
+      "typical_local_hours": [
+        22,
+        21,
+        0,
+        2
+      ]
+    },
+    {
+      "automation_generated_count": 0,
+      "burst_rows": 0,
+      "capability": "TURN_ON",
+      "controller_physical_source": "SIMULATOR",
+      "controller_type": "RASPBERRY_PI",
+      "data_environments": [
+        "DEVELOPMENT",
+        "UNKNOWN"
+      ],
+      "device_id_pseudo": "dev_635d855c31bd568aa40b3ff7",
+      "device_name": "AC",
+      "device_type": "AIR_CONDITIONER",
+      "distinct_local_dates": 20,
+      "failed_direct_manual_commands": 12,
+      "first_requested_at_utc": "2026-08-26T23:16:42.886650Z",
+      "group_id": "rev_d54767bb7fa852d0b9241236",
+      "known_test_script_indicators": [],
+      "last_requested_at_utc": "2026-09-15T10:38:28.511822Z",
+      "physical_sources": [
+        "UNKNOWN"
+      ],
+      "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+      "property_timezone": "Africa/Casablanca",
+      "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+      "scene_generated_count": 10,
+      "schedule_generated_count": 0,
+      "successful_direct_manual_commands": 150,
+      "total_commands": 172,
+      "typical_local_hours": [
+        17,
+        2,
+        19,
+        10
+      ]
+    },
+    {
+      "automation_generated_count": 35,
+      "burst_rows": 0,
+      "capability": "TURN_OFF",
+      "controller_physical_source": "SIMULATOR",
+      "controller_type": "RASPBERRY_PI",
+      "data_environments": [
+        "DEVELOPMENT",
+        "UNKNOWN"
+      ],
+      "device_id_pseudo": "dev_384472c6c138bb5b02939423",
+      "device_name": "lights",
+      "device_type": "LIGHT",
+      "distinct_local_dates": 18,
+      "failed_direct_manual_commands": 21,
+      "first_requested_at_utc": "2026-08-26T21:42:35.113303Z",
+      "group_id": "rev_5a96b6923557ea81280ae971",
+      "known_test_script_indicators": [],
+      "last_requested_at_utc": "2026-09-15T10:32:16.460856Z",
+      "physical_sources": [
+        "UNKNOWN"
+      ],
+      "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+      "property_timezone": "Africa/Casablanca",
+      "room_id_pseudo": "roo_7992173cc4f1958705ef6a0f",
+      "scene_generated_count": 64,
+      "schedule_generated_count": 0,
+      "successful_direct_manual_commands": 148,
+      "total_commands": 233,
+      "typical_local_hours": [
+        22,
+        0,
+        19,
+        2
+      ]
+    }
+  ],
+  "manifest_status": "PENDING_REVIEW",
+  "policy": "OWNER_ATTESTED_OFFLINE_RESEARCH_ONLY",
+  "review_mode": "OWNER_BEHAVIOR_VALIDATION"
+}

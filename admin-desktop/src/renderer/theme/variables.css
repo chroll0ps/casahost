@@ -1,0 +1,27 @@
+:root {
+  --ch-brand: #ff5a0a;
+  --ch-brand-strong: #ff6a00;
+  --ch-brand-soft: #fff4ed;
+  --ch-brand-tint: #fff9f5;
+  --ch-text: #17191d;
+  --ch-text-secondary: #717784;
+  --ch-text-quiet: #9aa0aa;
+  --ch-canvas: #ffffff;
+  --ch-surface: #ffffff;
+  --ch-surface-subtle: #fafbfc;
+  --ch-border: #e6e8ec;
+  --ch-border-strong: #d5d9e0;
+  --ch-success: #20b15a;
+  --ch-warning: #f59e0b;
+  --ch-danger: #ef4444;
+  --ch-info: #3b82f6;
+  --ch-violet: #7c5cfc;
+  --ch-focus: 0 0 0 3px rgba(255, 90, 10, 0.16);
+  --ch-shadow-card: 0 1px 2px rgba(23, 25, 29, 0.03);
+  --ch-shadow-overlay: 0 18px 50px rgba(23, 25, 29, 0.16);
+  --ch-radius-control: 8px;
+  --ch-radius-card: 12px;
+  --ch-sidebar: 140px;
+  --ch-topbar: 58px;
+  --ch-context-rail: 236px;
+}

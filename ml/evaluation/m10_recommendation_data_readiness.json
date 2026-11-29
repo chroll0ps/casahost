@@ -1,0 +1,175 @@
+{
+  "active_model": {
+    "active_versions": [],
+    "exists": false,
+    "serving_registry_root": "models"
+  },
+  "data_provenance": {
+    "dataset_policy": "OWNER_ATTESTED_OFFLINE_RESEARCH_ONLY",
+    "dataset_version": "owner_behavior_validation_v2",
+    "event_count": 373,
+    "history_days": 21,
+    "last_event_at": "2026-09-15T14:21:02.723553+00:00",
+    "real_production_data": false,
+    "validation_mode": "OWNER_BEHAVIOR_VALIDATION"
+  },
+  "data_quality": {
+    "cross_property_leakage": {
+      "basis": "property-scoped artifact validation",
+      "count": 0,
+      "status": "PASS"
+    },
+    "duplicates": {
+      "basis": "immutable snapshot row audit",
+      "count": 0,
+      "status": "PASS"
+    },
+    "feature_coverage": {
+      "status": "NOT_EVALUABLE",
+      "value": null
+    },
+    "future_leakage": {
+      "basis": "point-in-time feature builders and chronological splits",
+      "count": 0,
+      "status": "PASS"
+    },
+    "label_coverage": {
+      "status": "DATA_NOT_READY",
+      "value": 0.0
+    },
+    "missing_timestamps": {
+      "basis": "immutable snapshot row audit",
+      "count": 0,
+      "status": "PASS"
+    },
+    "target_leakage": {
+      "basis": "feature metadata excludes target columns",
+      "count": 0,
+      "status": "PASS"
+    }
+  },
+  "feedback": {
+    "explicit": [
+      "ACCEPTED",
+      "DISMISSED"
+    ],
+    "idempotency": "IMPLEMENTED_APPEND_IF_ABSENT",
+    "implicit": [
+      "PRESENTED",
+      "EXPIRED",
+      "SUPERSEDED",
+      "IGNORED"
+    ],
+    "negative_labels": 0,
+    "positive_labels": 0,
+    "real_volume": 0,
+    "status": "DATA_NOT_READY"
+  },
+  "generatedAt": "2026-09-19T23:17:40.615322+00:00",
+  "model_registry": {
+    "current_state": "MISSING_ROOT",
+    "expected_location": "models",
+    "fake_artifacts_created": false,
+    "status": "DATA_NOT_READY"
+  },
+  "model_tasks": {
+    "ACTION_PARAMETER_ESTIMATOR": "DATA_NOT_READY",
+    "NEXT_ACTION_RANKER": "DATA_NOT_READY",
+    "RECOMMENDATION_UTILITY_RANKER": "DATA_NOT_READY",
+    "SCHEDULE_OPPORTUNITY_MODEL": "DATA_NOT_READY",
+    "TIME_WINDOW_ESTIMATOR": "DATA_NOT_READY"
+  },
+  "monitoring": {
+    "evidently": "IMPLEMENTED_INSUFFICIENT_DATA_SAFE",
+    "grafana": "ENGINEERING_IMPLEMENTED",
+    "metrics_implemented": true,
+    "physical_deployment": "PENDING_ENVIRONMENT",
+    "prometheus": "ENGINEERING_IMPLEMENTED"
+  },
+  "pipeline": {
+    "data_collection": "IMPLEMENTED_READ_ONLY",
+    "dataset": "IMPLEMENTED_IMMUTABLE_PROPERTY_SCOPED",
+    "decision_engine": "IMPLEMENTED_SPRING_POLICY_BOUNDARY",
+    "feature_platform": "IMPLEMENTED",
+    "feedback": "IMPLEMENTED_COLLECTING",
+    "inference": "IMPLEMENTED_FAIL_CLOSED",
+    "monitoring": "ENGINEERING_IMPLEMENTED",
+    "owner_ux": "IMPLEMENTED_FROZEN_R14_CONTRACT",
+    "registry": "PARTIAL_SERVING_ROOT_MISSING",
+    "retraining": "IMPLEMENTED_GATED",
+    "spring_gateway": "IMPLEMENTED_STATIC_CONTRACT",
+    "training": "IMPLEMENTED_OFFLINE_GATED"
+  },
+  "properties": [
+    {
+      "blocking_reasons": [
+        "PARAMETER_GATES_NOT_MET",
+        "REAL_PRODUCTION_PROVENANCE_NOT_AVAILABLE",
+        "SCHEDULE_OPPORTUNITY_NO_CANDIDATES"
+      ],
+      "feature_coverage": null,
+      "history_days": 21,
+      "label_coverage": 0.0,
+      "last_observation": "2026-09-15T14:21:02.723553+00:00",
+      "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+      "readiness_state": "DATA_NOT_READY",
+      "sample_count": 373,
+      "source_dataset_policy": "OWNER_ATTESTED_OFFLINE_RESEARCH_ONLY",
+      "source_validation_mode": "OWNER_BEHAVIOR_VALIDATION",
+      "task": "RECOMMENDATION_AND_PREDICTION",
+      "usable_event_count": 373
+    }
+  ],
+  "propertiesEvaluated": 1,
+  "readiness": {
+    "DATA_NOT_READY": 1,
+    "INSUFFICIENT_HISTORY": 0,
+    "INSUFFICIENT_VARIETY": 0,
+    "INVALID_DATA": 0,
+    "READY": 0,
+    "STALE_DATA": 0,
+    "blocking_reasons": [
+      "PARAMETER_GATES_NOT_MET",
+      "REAL_PRODUCTION_PROVENANCE_NOT_AVAILABLE",
+      "SCHEDULE_OPPORTUNITY_NO_CANDIDATES"
+    ]
+  },
+  "readiness_artifact": {
+    "offline_research_data": true,
+    "real_data": false,
+    "secrets_present": false,
+    "synthetic_or_test_data": false
+  },
+  "real_model_readiness": "DATA_NOT_READY",
+  "report_version": "m10_recommendation_data_readiness_v1",
+  "retraining": {
+    "evaluation": "GATED",
+    "failure_fallback": "RETAIN_EXISTING_SERVING_METADATA",
+    "promotion": "MANUAL_SHADOW_ONLY",
+    "readiness_gate": "IMPLEMENTED",
+    "status": "DATA_COLLECTION_CONTINUES",
+    "training": "GATED"
+  },
+  "security_zero_gates": {
+    "client_direct_db": 0,
+    "client_direct_ml": 0,
+    "client_direct_mqtt": 0,
+    "credential_exposure": 0,
+    "cross_owner_leakage": 0,
+    "cross_property_training_leakage": 0,
+    "fabricated_readiness": 0,
+    "fabricated_recommendation": 0,
+    "ml_direct_execution": 0,
+    "reasoning_exposure": 0,
+    "spring_bypass": 0,
+    "unsupported_execution": 0
+  },
+  "shadow_evaluation": {
+    "labels_or_feedback_available": false,
+    "metrics_measurable": false,
+    "operational_mutations": 0,
+    "predictions_recorded": 0,
+    "status": "COLLECTING"
+  },
+  "task": "M10_RECOMMENDATION_AND_PREDICTION"
+}

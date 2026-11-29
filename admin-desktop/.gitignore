@@ -1,0 +1,9 @@
+node_modules/
+.npm-cache/
+.vite/
+out/
+coverage/
+playwright-report/
+test-results/
+.env
+*.log

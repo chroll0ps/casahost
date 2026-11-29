@@ -1,0 +1,68 @@
+{
+  "classification": "LOCAL_SIMULATOR_INTEGRATION",
+  "backend_profile": "e2e",
+  "database": "casahost_r144_test",
+  "spring_port": 8086,
+  "broker": "loopback:18884",
+  "simulator_status_port": 18885,
+  "physical_device_validation": "NOT_RUN",
+  "normal_development_backend_mutations": 0,
+  "cases": [
+    {
+      "name": "CURTAIN_40",
+      "device_id": 5,
+      "device_key": "e2e-wave1-curtain-a",
+      "capability": "SET_POSITION",
+      "requested_position": 40,
+      "request_id": "cmd_b9e86abaecf54ce48ed03fbb1873a503",
+      "submission_status": "SENT",
+      "durable_terminal_status": "SUCCESS",
+      "simulator_applied_mutations": 1,
+      "simulator_final_position": 40,
+      "duplicate_deliveries": 0
+    },
+    {
+      "name": "CURTAIN_60_NO_ACK",
+      "device_id": 5,
+      "device_key": "e2e-wave1-curtain-a",
+      "capability": "SET_POSITION",
+      "requested_position": 60,
+      "request_id": "cmd_984ef6dbe1544eec872ce1c66716bf1b",
+      "submission_status": "SENT",
+      "durable_terminal_status": "TIMEOUT",
+      "failure_code": "TTL_EXPIRED",
+      "simulator_applied_mutations": 0,
+      "simulator_final_position": 40,
+      "bounded_retransmissions_of_same_request_id": 2,
+      "duplicate_logical_mutations": 0
+    },
+    {
+      "name": "LIGHT",
+      "device_id": 3,
+      "device_key": "e2e-r144-light-a",
+      "capability": "TURN_ON",
+      "request_id": "cmd_eed3a6e6f51b4e33ab0e928ba753d151",
+      "submission_status": "SENT",
+      "durable_terminal_status": "SUCCESS",
+      "simulator_applied_mutations": 1,
+      "simulator_final_power": "ON",
+      "duplicate_deliveries": 0
+    },
+    {
+      "name": "AC",
+      "device_id": 6,
+      "device_key": "e2e-wave1-ac-a",
+      "capability": "SET_TEMPERATURE",
+      "requested_temperature": 24,
+      "request_id": "cmd_cd998750f8004cd49484ee49224ccd7c",
+      "submission_status": "SENT",
+      "durable_terminal_status": "SUCCESS",
+      "simulator_applied_mutations": 1,
+      "simulator_final_target_temperature": 24,
+      "duplicate_deliveries": 0
+    }
+  ],
+  "manual_8085_incident": "NOT_RECONSTRUCTED_WITHOUT_ORIGINAL_REQUEST_ID_AND_AUTHORIZED_COMMAND_RECORD",
+  "hosted_curtain_safe_error": "NOT_YET_PROVEN_TO_SHARE_THE_DIRECT_COMMAND_ROOT_CAUSE",
+  "secrets_persisted": false
+}

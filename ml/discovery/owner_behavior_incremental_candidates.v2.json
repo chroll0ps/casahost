@@ -1,0 +1,84 @@
+{
+  "approval_required": true,
+  "content_sha256": "fff22583a62e3bf700086e103ba8719f4939e748e9739fffc9c1ecbc452ae95a",
+  "direct_manual_lineage_candidates": 1,
+  "excluded_rows": 2,
+  "exclusion_counts": {
+    "AUTOMATED_SCENE_LINEAGE": 2
+  },
+  "incremental_boundary": {
+    "latest_event_utc": "2026-09-15T14:20:12Z",
+    "overlap_seconds": 0,
+    "query_start_utc": "2026-09-15T14:20:12Z",
+    "source_artifacts": [
+      "snapshots\\owner_behavior_validation_v1.metadata.json",
+      "discovery\\owner_behavior_timing_classification.v1.json",
+      "discovery\\owner_behavior_approved_manifest.v1.json"
+    ],
+    "strict_new_event_predicate": "requested_at_utc > latest_event_utc"
+  },
+  "manifest_status": "PENDING_REVIEW",
+  "new_eligible_commands": 1,
+  "operational_database_modified": false,
+  "owner_decision_values": [
+    "APPROVE",
+    "REJECT",
+    "EXCLUDE"
+  ],
+  "policy": "OWNER_ATTESTED_OFFLINE_RESEARCH_ONLY",
+  "predecessor_review_artifact": "discovery\\owner_behavior_timing_classification.v1.json",
+  "predecessor_review_artifact_checksum": "45f7d2ab000b0a9dc6321133689c4e62766bb9706ee6fe8bb2299611e5cc53c0",
+  "production_provenance_modified": false,
+  "raw_rows_in_overlap": 1,
+  "review_artifact_version": "owner-behavior-incremental-review-v2",
+  "review_mode": "OWNER_BEHAVIOR_INCREMENTAL_SESSION_REVIEW",
+  "source_snapshot_checksum": "179e80f9f223178e73d477f17478e06643b675c5dbe4bb2fc4c8bd0f3fe5f204",
+  "subgroup_count": 1,
+  "subgroups": [
+    {
+      "action_value_distribution": {
+        "ON": 1
+      },
+      "burst_indicator": false,
+      "candidate_classification": "YES_CANDIDATE",
+      "capability": "TURN_ON",
+      "controller_physical_sources": [
+        "SIMULATOR"
+      ],
+      "data_environments": [
+        "UNKNOWN"
+      ],
+      "device_id_pseudo": "dev_47cee6fb1e6bd96decf7c840",
+      "device_name": "Light",
+      "device_type": "LIGHT",
+      "duration": "0 sec",
+      "duration_seconds": 0.0,
+      "known_automated_lineage": "ALREADY_EXCLUDED",
+      "known_test_script_evidence": "UNKNOWN",
+      "likely_interaction_character": "NORMAL_USAGE",
+      "local_date": "2026-09-15",
+      "local_end_time": "15:21:02",
+      "local_start_time": "15:21:02",
+      "longest_inter_command_seconds": null,
+      "median_inter_command_seconds": null,
+      "owner_decision": "REQUIRED",
+      "parent_group": "A",
+      "physical_sources": [
+        "UNKNOWN"
+      ],
+      "property_id_pseudo": "pro_765e60a22d9cf236aff0b77f",
+      "property_timezone": "Africa/Casablanca",
+      "repeated_alternating_pattern_indicator": false,
+      "review_scope_fingerprint": "7078972f2ba556ca75d0f95197cb0af493942c0652f46af02c416a4ee26291eb",
+      "reviewed_command_fingerprints": [
+        "9c669aef34786520db67bbbfbd91c0ecb363f2d0897154c438025290b1352e26"
+      ],
+      "shortest_inter_command_seconds": null,
+      "source_window_end_utc": "2026-09-15T14:21:02.723554Z",
+      "source_window_start_utc": "2026-09-15T14:21:02.723553Z",
+      "stable_session_id": "7078972f2ba556ca75d0f95197cb0af493942c0652f46af02c416a4ee26291eb",
+      "subgroup_id": "A-01",
+      "successful_direct_manual_command_count": 1
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "manifest_version": "owner-behavior-validation-v2",
+  "source_schema_version": "29",
+  "validation_mode": "OWNER_BEHAVIOR_VALIDATION",
+  "review_status": "PENDING_REVIEW",
+  "created_at_utc": "2026-09-15T11:52:38.314120Z",
+  "entries": [
+    {
+      "property_id": 4,
+      "device_id": 10,
+      "controller_node_id": 4,
+      "capability_code": "SET_POSITION",
+      "from_utc": "2026-08-26T23:55:20.085289Z",
+      "to_utc": "2026-09-15T10:33:34.612511Z",
+      "review_classification": "AMBIGUOUS",
+      "approved_data_environment": "DEVELOPMENT",
+      "approved_physical_source": "SIMULATOR",
+      "approval_type": "OWNER_ATTESTED_OFFLINE_RESEARCH",
+      "excluded_command_ids": [],
+      "review_reason": "Generated review group; explicit human attestation is still required."
+    },
+    {
+      "property_id": 4,
+      "device_id": 14,
+      "controller_node_id": 4,
+      "capability_code": "TURN_ON",
+      "from_utc": "2026-08-26T21:41:28.087082Z",
+      "to_utc": "2026-09-15T10:31:59.093334Z",
+      "review_classification": "AMBIGUOUS",
+      "approved_data_environment": "DEVELOPMENT",
+      "approved_physical_source": "SIMULATOR",
+      "approval_type": "OWNER_ATTESTED_OFFLINE_RESEARCH",
+      "excluded_command_ids": [],
+      "review_reason": "Generated review group; explicit human attestation is still required."
+    },
+    {
+      "property_id": 4,
+      "device_id": 9,
+      "controller_node_id": 4,
+      "capability_code": "TURN_ON",
+      "from_utc": "2026-08-26T23:16:42.886650Z",
+      "to_utc": "2026-09-15T10:38:28.511823Z",
+      "review_classification": "AMBIGUOUS",
+      "approved_data_environment": "DEVELOPMENT",
+      "approved_physical_source": "SIMULATOR",
+      "approval_type": "OWNER_ATTESTED_OFFLINE_RESEARCH",
+      "excluded_command_ids": [],
+      "review_reason": "Generated review group; explicit human attestation is still required."
+    },
+    {
+      "property_id": 4,
+      "device_id": 14,
+      "controller_node_id": 4,
+      "capability_code": "TURN_OFF",
+      "from_utc": "2026-08-26T21:42:35.113303Z",
+      "to_utc": "2026-09-15T10:32:16.460857Z",
+      "review_classification": "AMBIGUOUS",
+      "approved_data_environment": "DEVELOPMENT",
+      "approved_physical_source": "SIMULATOR",
+      "approval_type": "OWNER_ATTESTED_OFFLINE_RESEARCH",
+      "excluded_command_ids": [],
+      "review_reason": "Generated review group; explicit human attestation is still required."
+    }
+  ],
+  "content_sha256": "47948493f0ba1c610a8be3082ce9684cb90ec283ef224c69e22bcb7bfbab688e"
+}

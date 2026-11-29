@@ -1,0 +1,329 @@
+{
+  "a59_diagnostic": null,
+  "ambiguous_scopes": 0,
+  "approval_required": true,
+  "approved_scopes_audited": 264,
+  "audit_mode": "READ_ONLY_APPROVED_LEGACY_SCOPE_RECONSTRUCTION",
+  "boundary_diagnostics": {
+    "A-59": {
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "action": "SET_POSITION=77",
+          "capability": "SET_POSITION",
+          "device_type": "CURTAIN",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "15:20:11",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T14:20:11.020450+00:00"
+        }
+      ],
+      "diagnostic_category": "SUBSECOND_BOUNDARY",
+      "exact_rejection_condition": "NONE \u2014 reviewed scope membership confirmed",
+      "review_local_end": "2026-09-15T15:20:11",
+      "review_local_end_exclusive": "2026-09-15T15:20:12",
+      "review_local_start": "2026-09-15T15:20:11",
+      "review_utc_end": "2026-09-15T14:20:11+00:00",
+      "review_utc_end_exclusive": "2026-09-15T14:20:12+00:00",
+      "review_utc_start": "2026-09-15T14:20:11+00:00",
+      "same_scope_count": 1,
+      "same_scope_same_action_count": 1,
+      "source_row_status": "SOURCE_ROW_EXISTS_IN_OUTER_RESULT",
+      "window_seconds": 2.0
+    },
+    "B-69": {
+      "candidate_count": 2,
+      "candidates": [
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "15:19:57",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T14:19:57.061125+00:00"
+        },
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "LIGHT",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "15:19:59",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T14:19:59.336899+00:00"
+        }
+      ],
+      "diagnostic_category": "SUBSECOND_BOUNDARY",
+      "exact_rejection_condition": "NONE \u2014 reviewed scope membership confirmed",
+      "review_local_end": "2026-09-15T15:19:59",
+      "review_local_end_exclusive": "2026-09-15T15:20:00",
+      "review_local_start": "2026-09-15T15:19:59",
+      "review_utc_end": "2026-09-15T14:19:59+00:00",
+      "review_utc_end_exclusive": "2026-09-15T14:20:00+00:00",
+      "review_utc_start": "2026-09-15T14:19:59+00:00",
+      "same_scope_count": 1,
+      "same_scope_same_action_count": 1,
+      "source_row_status": "SOURCE_ROW_EXISTS_IN_OUTER_RESULT",
+      "window_seconds": 2.0
+    },
+    "C-91": {
+      "candidate_count": 15,
+      "candidates": [
+        {
+          "action": "SET_FAN_SPEED=MEDIUM",
+          "capability": "SET_FAN_SPEED",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:55:02",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:55:02.033645+00:00"
+        },
+        {
+          "action": "SET_MODE=AUTO",
+          "capability": "SET_MODE",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:55:02",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:55:02.350744+00:00"
+        },
+        {
+          "action": "SET_MODE=HEAT",
+          "capability": "SET_MODE",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:44",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:44.698717+00:00"
+        },
+        {
+          "action": "OFF",
+          "capability": "TURN_OFF",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:39",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:39.266727+00:00"
+        },
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "12:54:44",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:54:44.714249+00:00"
+        },
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "12:57:00",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:57:00.984237+00:00"
+        },
+        {
+          "action": "CLOSED",
+          "capability": "CLOSE",
+          "device_type": "CURTAIN",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:36",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:36.769687+00:00"
+        },
+        {
+          "action": "CLOSED",
+          "capability": "CLOSE",
+          "device_type": "CURTAIN",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:53",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:53.388333+00:00"
+        },
+        {
+          "action": "OPEN",
+          "capability": "OPEN",
+          "device_type": "CURTAIN",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:59",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:59.695474+00:00"
+        },
+        {
+          "action": "SET_POSITION=51",
+          "capability": "SET_POSITION",
+          "device_type": "CURTAIN",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:39",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:39.184173+00:00"
+        }
+      ],
+      "diagnostic_category": "SUBSECOND_BOUNDARY",
+      "exact_rejection_condition": "NONE \u2014 reviewed scope membership confirmed",
+      "review_local_end": "2026-09-15T12:57:00",
+      "review_local_end_exclusive": "2026-09-15T12:57:01",
+      "review_local_start": "2026-09-15T12:54:44",
+      "review_utc_end": "2026-09-15T11:57:00+00:00",
+      "review_utc_end_exclusive": "2026-09-15T11:57:01+00:00",
+      "review_utc_start": "2026-09-15T11:54:44+00:00",
+      "same_scope_count": 2,
+      "same_scope_same_action_count": 2,
+      "source_row_status": "SOURCE_ROW_EXISTS_IN_OUTER_RESULT",
+      "window_seconds": 2.0
+    },
+    "C-92": {
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "14:12:37",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T13:12:37.518302+00:00"
+        }
+      ],
+      "diagnostic_category": "SUBSECOND_BOUNDARY",
+      "exact_rejection_condition": "NONE \u2014 reviewed scope membership confirmed",
+      "review_local_end": "2026-09-15T14:12:37",
+      "review_local_end_exclusive": "2026-09-15T14:12:38",
+      "review_local_start": "2026-09-15T14:12:37",
+      "review_utc_end": "2026-09-15T13:12:37+00:00",
+      "review_utc_end_exclusive": "2026-09-15T13:12:38+00:00",
+      "review_utc_start": "2026-09-15T13:12:37+00:00",
+      "same_scope_count": 1,
+      "same_scope_same_action_count": 1,
+      "source_row_status": "SOURCE_ROW_EXISTS_IN_OUTER_RESULT",
+      "window_seconds": 2.0
+    },
+    "C-93": {
+      "candidate_count": 2,
+      "candidates": [
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "AIR_CONDITIONER",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "15:19:57",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T14:19:57.061125+00:00"
+        },
+        {
+          "action": "ON",
+          "capability": "TURN_ON",
+          "device_type": "LIGHT",
+          "inner_reviewed_scope_membership": false,
+          "local_date": "2026-09-15",
+          "local_time": "15:19:59",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T14:19:59.336899+00:00"
+        }
+      ],
+      "diagnostic_category": "SUBSECOND_BOUNDARY",
+      "exact_rejection_condition": "NONE \u2014 reviewed scope membership confirmed",
+      "review_local_end": "2026-09-15T15:19:57",
+      "review_local_end_exclusive": "2026-09-15T15:19:58",
+      "review_local_start": "2026-09-15T15:19:57",
+      "review_utc_end": "2026-09-15T14:19:57+00:00",
+      "review_utc_end_exclusive": "2026-09-15T14:19:58+00:00",
+      "review_utc_start": "2026-09-15T14:19:57+00:00",
+      "same_scope_count": 1,
+      "same_scope_same_action_count": 1,
+      "source_row_status": "SOURCE_ROW_EXISTS_IN_OUTER_RESULT",
+      "window_seconds": 2.0
+    },
+    "D-70": {
+      "candidate_count": 1,
+      "candidates": [
+        {
+          "action": "OFF",
+          "capability": "TURN_OFF",
+          "device_type": "LIGHT",
+          "inner_reviewed_scope_membership": true,
+          "local_date": "2026-09-15",
+          "local_time": "12:56:47",
+          "outer_extraction_membership": "YES",
+          "requested_at_utc": "2026-09-15T11:56:47.683521+00:00"
+        }
+      ],
+      "diagnostic_category": "SUBSECOND_BOUNDARY",
+      "exact_rejection_condition": "NONE \u2014 reviewed scope membership confirmed",
+      "review_local_end": "2026-09-15T12:56:47",
+      "review_local_end_exclusive": "2026-09-15T12:56:48",
+      "review_local_start": "2026-09-15T12:56:47",
+      "review_utc_end": "2026-09-15T11:56:47+00:00",
+      "review_utc_end_exclusive": "2026-09-15T11:56:48+00:00",
+      "review_utc_start": "2026-09-15T11:56:47+00:00",
+      "same_scope_count": 1,
+      "same_scope_same_action_count": 1,
+      "source_row_status": "SOURCE_ROW_EXISTS_IN_OUTER_RESULT",
+      "window_seconds": 2.0
+    }
+  },
+  "boundary_layer_affected": "NONE_AFTER_PRECISION_AWARE_OUTER_WINDOW",
+  "boundary_repair_layer": "OUTER_EXTRACTION",
+  "diagnostic_and_extraction_membership_shared": true,
+  "exact_reconstructed_commands": 372,
+  "excluded_parse_rows": {
+    "AUTOMATED_SCENE_LINEAGE": 264,
+    "FAILED_OR_NON_SUCCESS": 182,
+    "INVALID_PARAMETER": 19
+  },
+  "expected_commands": 372,
+  "extra_scopes": 0,
+  "failure_groups": {},
+  "failures": [],
+  "inner_membership_contract": "matches_reviewed_legacy_scope_v1",
+  "legacy_action_adapter": "NOT_REQUIRED",
+  "legacy_metadata_reconstructibility": "LEGACY_SCOPE_FULLY_RECONSTRUCTIBLE",
+  "legacy_review_metadata_adapter": "legacy_review_metadata_hydration_v1",
+  "legacy_review_metadata_hydrated": true,
+  "legacy_timezone_adapter": "NOT_REQUIRED",
+  "manifest_status": "OWNER_CONFIRMED_OFFLINE_RESEARCH",
+  "match_scopes": 264,
+  "missing_scopes": 0,
+  "normalization_contract": "LEGACY_AND_CURRENT_NORMALIZATION_IDENTICAL",
+  "operational_database_modified": false,
+  "outer_query_window": {
+    "approved_scope_count": 264,
+    "configured_end": null,
+    "configured_start": null,
+    "effective_end": "2026-09-15T14:20:12+00:00",
+    "effective_start": "2026-08-26T22:37:24+00:00",
+    "maximum_approved_end_exclusive": "2026-09-15T14:20:12+00:00",
+    "minimum_approved_start": "2026-08-26T22:37:24+00:00",
+    "outer_window_semantics": "superset_only_exact_inner_scope_membership",
+    "outer_window_source": "APPROVED_REVIEW_SCOPES",
+    "parent_manifest_is_restrictive": false
+  },
+  "parent_manifest_time_bounds_used_for_inner_membership": false,
+  "production_provenance_modified": false,
+  "snapshot_created": false,
+  "timestamp_semantics": {
+    "dst_semantics": "IANA property timezone",
+    "legacy_second_boundary": "[second, second + 1s)",
+    "segmentation_and_reconstruction_column_match": true,
+    "source_column": "device_commands.requested_at",
+    "utc_to_property_timezone": true
+  },
+  "timezone_contract": "TIMEZONE_CONTRACT_IDENTICAL",
+  "unresolved_scopes": []
+}

@@ -1,0 +1,5 @@
+secrets.h
+build/
+build-lite/
+*.bin
+*.elf

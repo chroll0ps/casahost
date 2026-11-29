@@ -1,0 +1,621 @@
+@import "tailwindcss";
+
+/* Keeps every scroll surface operable while removing visual tracks from the flagship workspace. */
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hidden::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+.flagship-device-controls {
+  border: 1px solid var(--owner-border-subtle);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--owner-surface-secondary) 74%, var(--owner-surface));
+  padding: 11px;
+}
+.flagship-device-controls:focus-visible { outline: 2px solid var(--owner-primary); outline-offset: 3px; }
+.flagship-device-controls-compact { min-width: 250px; }
+.flagship-control-line {
+  display: grid;
+  grid-template-columns: minmax(74px, .72fr) minmax(0, 1.28fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 31px;
+  border-top: 1px solid var(--owner-border-subtle);
+  padding-top: 8px;
+}
+.flagship-control-line:first-child { border-top: 0; padding-top: 0; }
+.flagship-control-button, .flagship-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 27px;
+  border: 1px solid var(--owner-border);
+  border-radius: 7px;
+  background: var(--owner-surface);
+  color: var(--owner-text-secondary);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 5px 8px;
+}
+.flagship-control-button:hover:not(:disabled), .flagship-choice:hover:not(:disabled) { border-color: var(--owner-accent-border); color: var(--owner-primary); }
+.flagship-control-button:disabled, .flagship-choice:disabled, .flagship-counter button:disabled { cursor: not-allowed; opacity: .45; }
+.flagship-choice { min-width: 126px; justify-content: space-between; text-align: left; }
+.flagship-counter { display: inline-grid; grid-template-columns: 28px minmax(44px,1fr) 28px; align-items: center; min-height: 28px; overflow: hidden; border: 1px solid var(--owner-border); border-radius: 7px; background: var(--owner-surface); }
+.flagship-counter button { display: grid; place-items: center; height: 28px; color: var(--owner-text-secondary); }
+.flagship-counter button:hover:not(:disabled) { color: var(--owner-primary); background: var(--owner-primary-soft); }
+.flagship-counter strong { border-inline: 1px solid var(--owner-border-subtle); font-size: 10px; font-weight: 600; color: var(--owner-text); text-align: center; }
+
+@keyframes floatHouse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes cloudPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes sparkleGlow {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.3) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sceneLiveOrbit {
+  0% {
+    transform: rotate(0deg) scale(0.94);
+    opacity: 0.28;
+  }
+  45% {
+    transform: rotate(150deg) scale(1.04);
+    opacity: 0.75;
+  }
+  100% {
+    transform: rotate(360deg) scale(0.94);
+    opacity: 0.28;
+  }
+}
+
+@keyframes sceneLiveGlow {
+  0%, 100% {
+    transform: scale(0.86);
+    opacity: 0.36;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.8;
+  }
+}
+
+@keyframes sceneLiveSpark {
+  0%, 100% {
+    transform: rotate(-8deg) scale(0.94);
+  }
+  50% {
+    transform: rotate(8deg) scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-float-house {
+    animation: floatHouse 4s ease-in-out infinite;
+  }
+
+  .animate-cloud-pulse {
+    animation: cloudPulse 3.5s ease-in-out infinite;
+  }
+
+  .animate-sparkle {
+    animation: sparkleGlow 2.5s ease-in-out infinite;
+  }
+
+  .scene-live-orbit {
+    animation: sceneLiveOrbit 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    transform-origin: center;
+  }
+
+  .scene-live-glow {
+    animation: sceneLiveGlow 3.2s ease-in-out infinite;
+  }
+
+  .scene-live-spark {
+    animation: sceneLiveSpark 2.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-house,
+  .animate-cloud-pulse,
+  .animate-sparkle,
+  .scene-live-orbit,
+  .scene-live-glow,
+  .scene-live-spark {
+    animation: none !important;
+  }
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --primary: #5030ff;
+  --primary-soft: #f3f1ff;
+  --primary-border: #dcd5ff;
+  --background: #ffffff;
+  --foreground: #17191D;
+  
+  --card: #ffffff;
+  --card-foreground: #17191D;
+  
+  --popover: #ffffff;
+  --popover-foreground: #17191D;
+  
+  --primary-foreground: #ffffff;
+  
+  --muted: #f4f4f5;
+  --muted-foreground: #717784;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #ffffff;
+  
+  --border: #E6E8EC;
+  --input: #E6E8EC;
+  
+  --radius: 0.75rem;
+
+  /* Semantic colors */
+  --success: #20B15A;
+  --warning: #F59E0B;
+  --info: #3B82F6;
+
+  /* Owner flagship workspace */
+  --owner-canvas: #f5f6fc;
+  --owner-canvas-start: #f9faff;
+  --owner-canvas-end: #f8f9fe;
+  --owner-accent-wash: rgba(109, 103, 235, 0.055);
+  --owner-surface: #ffffff;
+  --owner-surface-subtle: #fafaff;
+  --owner-border: #e8e9f2;
+  --owner-text: #14162a;
+  --owner-muted: #777b91;
+  --owner-accent: #5030ff;
+  --owner-accent-soft: #f3f1ff;
+  --owner-accent-border: #d8d6fb;
+  --owner-success: #20b15a;
+}
+
+.owner-workspace {
+  background:
+    radial-gradient(circle at 84% 4%, var(--owner-accent-wash), transparent 27rem),
+    linear-gradient(135deg, var(--owner-canvas-start) 0%, var(--owner-canvas) 45%, var(--owner-canvas-end) 100%);
+}
+
+.dark {
+  --background: #0A0A0C;
+  --foreground: #FFFFFF;
+  
+  --card: #131316;
+  --card-foreground: #FFFFFF;
+  
+  --popover: #18181C;
+  --popover-foreground: #FFFFFF;
+  
+  --primary-foreground: #ffffff;
+  
+  --secondary: #1A1A1E;
+  --secondary-foreground: #FFFFFF;
+  
+  --muted: #1A1A1E;
+  --muted-foreground: #A1A1AA;
+  
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  
+  --border: #26262C;
+  --input: #2E2E36;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-accent: var(--primary);
+  --color-accent-foreground: var(--primary-foreground);
+  
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--primary);
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: var(--font-current, var(--font-inter), ui-sans-serif, system-ui, sans-serif);
+}
+
+@layer base {
+  html,
+  body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+  }
+  * {
+    border-color: var(--border);
+    outline-color: var(--primary);
+    font-family: var(--font-current, inherit);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-current, 'Inter', sans-serif);
+    /* Hide scrollbar for IE, Edge and Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  body::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   FLAGSHIP TRUE NEUTRAL DARK THEME
+   ========================================================================== */
+html.dark,
+html.dark body {
+  background-color: #0A0A0C !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .bg-\[\#F5F6F9\] {
+  background-color: #0A0A0C !important;
+}
+
+/* Dark mode main card surfaces, sidebars & headers */
+html.dark .bg-white {
+  background-color: #131316 !important;
+  border-color: #26262C !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark mode secondary surfaces / inner cards */
+html.dark .bg-gray-50,
+html.dark .bg-gray-50\/80,
+html.dark .bg-gray-50\/60,
+html.dark .bg-gray-50\/50,
+html.dark .bg-gray-50\/40,
+html.dark .bg-gray-100 {
+  background-color: #1A1A1E !important;
+  border-color: #2E2E36 !important;
+}
+
+/* Dark mode borders & dividers */
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-\[\#E6E8EC\] {
+  border-color: #26262C !important;
+}
+
+html.dark [class*="divide-"],
+html.dark [class*="divide-gray-"] > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-200 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-gray-100 > * + *,
+html.dark .divide-gray-200 > * + *,
+html.dark .divide-y > * + * {
+  border-color: #26262C !important;
+}
+
+/* Dark mode text hierarchy */
+html.dark .text-gray-900,
+html.dark .text-\[\#111827\],
+html.dark .text-\[\#17191D\],
+html.dark .text-gray-800 {
+  color: #FFFFFF !important;
+}
+
+html.dark .text-gray-700,
+html.dark .text-gray-600,
+html.dark .text-\[\#4B5563\] {
+  color: #D4D4D8 !important;
+}
+
+html.dark .text-gray-500,
+html.dark .text-\[\#717784\],
+html.dark .text-\[\#6B7280\] {
+  color: #A1A1AA !important;
+}
+
+html.dark .text-gray-400 {
+  color: #71717A !important;
+}
+
+/* Dark mode inputs, selects, dropdowns */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #161619 !important;
+  color: #FFFFFF !important;
+  border-color: #2E2E36 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #71717A !important;
+}
+
+/* Dark mode hovers */
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #222228 !important;
+}
+
+html.dark .hover\:text-gray-900:hover,
+html.dark .hover\:text-\[\#111827\]:hover {
+  color: #FFFFFF !important;
+}
+
+/* Dark mode shadows & elevations */
+html.dark .shadow-sm,
+html.dark .shadow-\[0_2px_16px_rgba\(0\,0\,0\,0\.02\)\] {
+  box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Dark mode unchecked switches */
+html.dark [data-state="unchecked"] {
+  background-color: #2E2E36 !important;
+}
+
+/* Dark mode subtle badge backgrounds with neon tint */
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(139, 92, 246, 0.18) !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-orange-50 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.18) !important;
+}
+
+/* ==========================================================================
+   GLOBAL DYNAMIC ACCENT & THEME OVERRIDES (HIGHEST SPECIFICITY)
+   Applies to BOTH Light and Dark Mode!
+   ========================================================================== */
+.bg-\[\#4F46E5\],
+.bg-indigo-600,
+.bg-indigo-500,
+html.dark .bg-\[\#4F46E5\],
+html.dark .bg-indigo-600,
+html.dark .bg-indigo-500,
+button[role="switch"][data-state="checked"],
+html.dark button[role="switch"][data-state="checked"],
+[data-slot="switch"][data-state="checked"],
+html.dark [data-slot="switch"][data-state="checked"],
+[data-state="checked"].bg-\[\#4F46E5\],
+html.dark [data-state="checked"].bg-\[\#4F46E5\] {
+  background-color: var(--primary) !important;
+  color: #FFFFFF !important;
+}
+
+.text-\[\#4F46E5\],
+.text-indigo-600,
+.text-indigo-500,
+html.dark .text-\[\#4F46E5\],
+html.dark .text-indigo-600,
+html.dark .text-indigo-500,
+.group-hover\:text-indigo-600:hover,
+.hover\:text-indigo-600:hover,
+.hover\:text-indigo-700:hover,
+html.dark .group-hover\:text-indigo-600:hover,
+html.dark .hover\:text-indigo-600:hover,
+html.dark .hover\:text-indigo-700:hover {
+  color: var(--primary) !important;
+}
+
+.border-\[\#4F46E5\],
+.border-indigo-600,
+.border-indigo-500,
+.border-indigo-400,
+html.dark .border-\[\#4F46E5\],
+html.dark .border-indigo-600,
+html.dark .border-indigo-500,
+html.dark .border-indigo-400 {
+  border-color: var(--primary) !important;
+}
+
+.bg-indigo-50,
+.bg-indigo-50\/40,
+.bg-indigo-50\/50,
+.bg-indigo-50\/60,
+.bg-indigo-50\/70,
+.bg-indigo-50\/80,
+.bg-\[\#EEF2FF\],
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-50\/40,
+html.dark .bg-indigo-50\/50,
+html.dark .bg-indigo-50\/60,
+html.dark .bg-indigo-50\/70,
+html.dark .bg-indigo-50\/80,
+html.dark .bg-\[\#EEF2FF\],
+.hover\:bg-indigo-50:hover,
+.hover\:bg-indigo-50\/50:hover,
+.hover\:bg-indigo-50\/60:hover,
+html.dark .hover\:bg-indigo-50:hover,
+html.dark .hover\:bg-indigo-50\/50:hover,
+html.dark .hover\:bg-indigo-50\/60:hover {
+  background-color: var(--primary-soft) !important;
+}
+
+.border-indigo-100,
+.border-indigo-100\/60,
+.border-indigo-100\/80,
+.border-indigo-200,
+html.dark .border-indigo-100,
+html.dark .border-indigo-100\/60,
+html.dark .border-indigo-100\/80,
+html.dark .border-indigo-200,
+.hover\:border-indigo-200:hover,
+.hover\:border-indigo-300:hover,
+html.dark .hover\:border-indigo-200:hover,
+html.dark .hover\:border-indigo-300:hover {
+  border-color: var(--primary-border) !important;
+}
+
+/* Pseudo-elements (Active Tab Underlines, Line indicators, Nodes) */
+.after\:bg-\[\#4F46E5\]::after,
+.after\:bg-indigo-600::after,
+.after\:bg-indigo-500::after,
+html.dark .after\:bg-\[\#4F46E5\]::after,
+html.dark .after\:bg-indigo-600::after,
+html.dark .after\:bg-indigo-500::after,
+[class*="after:bg-[#4F46E5]"]::after,
+[class*="after:bg-indigo-600"]::after,
+html.dark [class*="after:bg-[#4F46E5]"]::after,
+html.dark [class*="after:bg-indigo-600"]::after,
+.before\:bg-\[\#4F46E5\]::before,
+.before\:bg-indigo-600::before,
+.before\:bg-indigo-500::before,
+html.dark .before\:bg-\[\#4F46E5\]::before,
+html.dark .before\:bg-indigo-600::before,
+html.dark .before\:bg-indigo-500::before {
+  background-color: var(--primary) !important;
+}
+
+.border-b-\[\#4F46E5\],
+.border-b-indigo-600,
+html.dark .border-b-\[\#4F46E5\],
+html.dark .border-b-indigo-600 {
+  border-bottom-color: var(--primary) !important;
+}
+
+.stroke-\[\#4F46E5\],
+.stroke-indigo-600,
+html.dark .stroke-\[\#4F46E5\],
+html.dark .stroke-indigo-600 {
+  stroke: var(--primary) !important;
+}
+
+.fill-\[\#4F46E5\],
+.fill-indigo-600,
+html.dark .fill-\[\#4F46E5\],
+html.dark .fill-indigo-600 {
+  fill: var(--primary) !important;
+}
+
+.shadow-indigo-200,
+.shadow-indigo-100,
+.shadow-indigo-500\/10 {
+  --tw-shadow-color: var(--primary-glow) !important;
+}
+
+/* The right rail uses a compact run row; the full history item remains dense
+   and inspectable in the primary column. */
+@media (min-width: 1280px) {
+  aside .scene-history-item {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  aside .scene-history-item > :nth-child(3),
+  aside .scene-history-item > a,
+  aside .scene-history-item > span:last-child {
+    display: none;
+  }
+  aside .scene-history-item > :nth-child(2) {
+    min-width: 0;
+  }
+  aside .scene-history-item h3 {
+    font-size: 11px;
+  }
+  aside .scene-history-item p {
+    font-size: 10px;
+  }
+aside .scene-history-item svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+@keyframes owner-toast-in {
+  from { opacity: 0; transform: translate3d(18px, -4px, 0) scale(.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+  .owner-toast-enter {
+    animation: owner-toast-in 220ms cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  /* Five compact activity rows need enough vertical room to preserve the card geometry. */
+  .min-h-\[238px\] { min-height: 280px; }
+
+@keyframes owner-toast-progress {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.owner-toast-progress {
+  animation: owner-toast-progress linear both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-toast-enter { animation: none; }
+  .owner-toast-progress { animation: none; transform: scaleX(0); }
+}

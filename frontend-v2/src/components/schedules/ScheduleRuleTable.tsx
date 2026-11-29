@@ -1,0 +1,15 @@
+'use client';
+
+import Link from 'next/link';
+import { ArrowUpRight, RadioTower, Workflow } from 'lucide-react';
+import { OperationalPager } from '@/components/owner/OperationalPager';
+import type { Rule } from '@/types/rule';
+
+function triggerLabel(rule: Rule) {
+  const field = rule.sourceField.replaceAll('_', ' ').toLowerCase();
+  return rule.triggerType === 'TELEMETRY_THRESHOLD' ? `${field} ${rule.comparisonOperator} ${String(rule.comparisonValue)}` : `${field} changed`;
+}
+
+export function ScheduleRuleTable({ rules, page, totalPages, onPageChange }: { rules: Rule[]; page: number; totalPages: number; onPageChange: (page: number) => void }) {
+  return <div className="overflow-hidden border-t border-[var(--owner-border-subtle)]"><div className="scrollbar-hidden overflow-x-auto" role="region" aria-label="Quick rules" tabIndex={0}><table className="w-full min-w-[520px] border-collapse text-left"><thead><tr className="border-b border-[var(--owner-border)] bg-[var(--owner-surface-secondary)] text-[9px] font-semibold uppercase tracking-[.08em] text-[var(--owner-text-muted)]"><th className="px-3 py-2.5">Rule</th><th className="px-3 py-2.5">Trigger</th><th className="px-3 py-2.5">Scene</th><th className="px-3 py-2.5">Status</th><th className="px-3 py-2.5 text-right">Open</th></tr></thead><tbody>{rules.map((rule) => <tr key={rule.id} className="border-b border-[var(--owner-border-subtle)] last:border-b-0 hover:bg-[var(--owner-surface-secondary)]"><td className="px-3 py-3"><span className="flex items-center gap-2"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[var(--owner-primary-soft)] text-[var(--owner-primary)]"><Workflow className="h-3.5 w-3.5" /></span><strong className="max-w-[130px] truncate text-[10px] font-semibold text-[var(--owner-text)]">{rule.name}</strong></span></td><td className="px-3 py-3"><span className="flex max-w-[170px] items-center gap-1.5 text-[9px] text-[var(--owner-text-secondary)]"><RadioTower className="h-3 w-3 shrink-0 text-[var(--owner-primary)]" />{rule.sourceDeviceName ?? 'Source'} · {triggerLabel(rule)}</span></td><td className="max-w-[120px] truncate px-3 py-3 text-[9px] font-medium text-[var(--owner-text-secondary)]">{rule.sceneName}</td><td className="px-3 py-3"><span className={rule.enabled ? 'inline-flex rounded-full bg-[var(--owner-success-soft)] px-2 py-1 text-[9px] font-semibold text-[var(--owner-success)]' : 'inline-flex rounded-full bg-[var(--owner-surface-hover)] px-2 py-1 text-[9px] font-semibold text-[var(--owner-text-muted)]'}>{rule.enabled ? 'Active' : 'Paused'}</span></td><td className="px-3 py-3 text-right"><Link href={`/automations/${rule.id}`} aria-label={`Open ${rule.name}`} className="inline-flex h-7 items-center gap-1 rounded-lg px-2 text-[9px] font-semibold text-[var(--owner-primary)] hover:bg-[var(--owner-primary-soft)]">View <ArrowUpRight className="h-3 w-3" /></Link></td></tr>)}</tbody></table></div><OperationalPager page={page} totalPages={totalPages} onPageChange={onPageChange} label="quick rules" /></div>;
+}

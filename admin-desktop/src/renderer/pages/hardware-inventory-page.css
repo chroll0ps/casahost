@@ -1,0 +1,1420 @@
+.hardware-page {
+  padding: 22px 24px 34px;
+  max-width: 1600px;
+  margin: 0 auto;
+  color: #17191d;
+}
+.hardware-page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.hardware-eyebrow {
+  font-size: 11px;
+  color: #717784;
+}
+.hardware-page-header h1 {
+  margin: 5px 0 4px;
+  font-size: 25px;
+  letter-spacing: -0.03em;
+}
+.hardware-page-header p {
+  margin: 0;
+  color: #717784;
+  font-size: 12px;
+}
+.hardware-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: #ff5a0a;
+  color: #fff;
+  padding: 11px 15px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px #ff5a0a24;
+}
+.hardware-kpis {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.hardware-kpis article {
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fff;
+  padding: 14px 15px;
+  min-height: 94px;
+}
+.hardware-kpis span,
+.hardware-kpis small {
+  display: block;
+  color: #717784;
+  font-size: 11px;
+}
+.hardware-kpis strong {
+  display: block;
+  margin: 10px 0 3px;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+.hardware-table-card {
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fff;
+  overflow: hidden;
+}
+.hardware-toolbar {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 13px;
+  border-bottom: 1px solid #e6e8ec;
+  background: #fff;
+}
+.hardware-toolbar label:not(.hardware-search) {
+  display: block;
+}
+.hardware-toolbar select,
+.hardware-toolbar input {
+  height: 34px;
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 0 10px;
+  font-size: 11px;
+  color: #17191d;
+}
+.hardware-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  max-width: 460px;
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  padding: 0 10px;
+  color: #717784;
+}
+.hardware-search input {
+  border: 0;
+  outline: 0;
+  padding: 0;
+  width: 100%;
+}
+.hardware-table-wrap {
+  overflow: auto;
+}
+.hardware-table-wrap table {
+  width: 100%;
+  min-width: 990px;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+.hardware-table-wrap th {
+  background: #fafbfc;
+  color: #717784;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.hardware-table-wrap th,
+.hardware-table-wrap td {
+  padding: 12px 13px;
+  border-bottom: 1px solid #eef0f2;
+  white-space: nowrap;
+}
+.hardware-table-wrap tr:last-child td {
+  border-bottom: 0;
+}
+.hardware-asset-link {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 0;
+  color: #17191d;
+  cursor: pointer;
+}
+.hardware-asset-link small {
+  font-size: 10px;
+  color: #717784;
+}
+.hardware-asset-link:hover strong {
+  text-decoration: underline;
+}
+.hardware-table-wrap code {
+  font-size: 10px;
+  color: #4b5563;
+}
+.hardware-status {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.hardware-status--in_stock {
+  background: #eaf8ef;
+  color: #16733c;
+}
+.hardware-status--installed {
+  background: #e7f0ff;
+  color: #205bb5;
+}
+.hardware-status--maintenance {
+  background: #fff4dd;
+  color: #a15d00;
+}
+.hardware-status--retired {
+  background: #f1f2f4;
+  color: #69707c;
+}
+.hardware-row-action {
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #717784;
+  cursor: pointer;
+}
+.hardware-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-top: 1px solid #e6e8ec;
+  color: #717784;
+  font-size: 11px;
+}
+.hardware-pagination div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hardware-pagination button,
+.hardware-empty button,
+.hardware-detail-actions button {
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 7px 10px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.hardware-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.hardware-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #717784;
+}
+.hardware-empty svg {
+  color: #ff5a0a;
+}
+.hardware-empty h2 {
+  margin: 10px 0 5px;
+  color: #17191d;
+  font-size: 16px;
+}
+.hardware-empty p {
+  margin: 0 auto 16px;
+  max-width: 390px;
+  font-size: 11px;
+}
+.hardware-empty button,
+.hardware-detail-actions button:not(.danger) {
+  background: #fff4ed;
+  border-color: #ffb08c;
+  color: #d94801;
+  font-weight: 700;
+}
+.hardware-state-page {
+  margin: 30px 24px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
+  background: #fff;
+  padding: 50px;
+  text-align: center;
+  color: #717784;
+}
+.hardware-state-page h1 {
+  color: #17191d;
+  font-size: 18px;
+}
+.hardware-state-page button {
+  border: 0;
+  border-radius: 6px;
+  background: #ff5a0a;
+  color: #fff;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+.hardware-overlay {
+  background: #11182780;
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+.hardware-dialog {
+  position: fixed;
+  z-index: 81;
+  top: 50%;
+  left: 50%;
+  width: min(720px, calc(100vw - 28px));
+  max-height: calc(100vh - 30px);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+  background: #fff;
+  padding: 22px;
+  box-shadow: 0 24px 70px #17191d38;
+}
+.hardware-dialog > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+.hardware-dialog h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.hardware-dialog header p {
+  margin: 5px 0 0;
+  color: #717784;
+  font-size: 11px;
+}
+.hardware-dialog header button {
+  border: 0;
+  background: transparent;
+  color: #717784;
+  cursor: pointer;
+}
+.hardware-dialog form {
+  display: grid;
+  gap: 18px;
+}
+.hardware-dialog section {
+  display: grid;
+  gap: 10px;
+}
+.hardware-dialog h3 {
+  margin: 0;
+  font-size: 12px;
+  color: #17191d;
+}
+.hardware-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+.hardware-dialog label {
+  display: grid;
+  gap: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #4b5563;
+}
+.hardware-dialog input,
+.hardware-dialog select,
+.hardware-dialog textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  padding: 9px 10px;
+  background: #fff;
+  font: inherit;
+  color: #17191d;
+}
+.hardware-dialog textarea {
+  resize: vertical;
+}
+.hardware-dialog em,
+.hardware-form-error {
+  font-size: 10px;
+  color: #c53030;
+  font-style: normal;
+}
+.hardware-state {
+  display: grid;
+  gap: 3px;
+  border: 1px solid #ffd8bf;
+  border-radius: 7px;
+  background: #fff8f2;
+  padding: 11px;
+  color: #9a4c17;
+  font-size: 10px;
+}
+.hardware-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 4px;
+}
+.hardware-dialog footer button {
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 9px 13px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hardware-dialog footer button[type="submit"] {
+  border-color: #ff5a0a;
+  background: #ff5a0a;
+  color: #fff;
+}
+.hardware-details {
+  display: grid;
+  gap: 19px;
+}
+.hardware-detail-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #717784;
+  font-size: 11px;
+}
+.hardware-details dl {
+  display: grid;
+  gap: 11px;
+  margin: 0;
+}
+.hardware-details dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  border-bottom: 1px solid #eef0f2;
+  padding-bottom: 8px;
+}
+.hardware-details dt {
+  color: #717784;
+  font-size: 10px;
+}
+.hardware-details dd {
+  margin: 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+}
+.hardware-details section {
+  border-top: 1px solid #eef0f2;
+  padding-top: 15px;
+}
+.hardware-details h3 {
+  margin: 0 0 7px;
+  font-size: 12px;
+}
+.hardware-details p {
+  margin: 0;
+  color: #717784;
+  font-size: 11px;
+  line-height: 1.5;
+}
+.hardware-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hardware-detail-actions .danger {
+  color: #b42318;
+  border-color: #f4b4ad;
+  background: #fff7f6;
+}
+@media (max-width: 850px) {
+  .hardware-page {
+    padding: 17px 14px 28px;
+  }
+  .hardware-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hardware-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .hardware-primary {
+    width: 100%;
+    justify-content: center;
+  }
+  .hardware-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .hardware-search {
+    max-width: none;
+  }
+  .hardware-pagination {
+    align-items: flex-start;
+    gap: 10px;
+    flex-direction: column;
+  }
+  .hardware-dialog {
+    padding: 17px;
+  }
+  .hardware-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 430px) {
+  .hardware-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hardware-kpis article {
+    min-height: 80px;
+    padding: 11px;
+  }
+  .hardware-kpis strong {
+    font-size: 21px;
+  }
+  .hardware-page-header h1 {
+    font-size: 22px;
+  }
+}
+.hardware-kpis article {
+  position: relative;
+  overflow: hidden;
+}
+.hardware-kpis article:before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  margin-bottom: 7px;
+  background: #eef5ff;
+  box-shadow: inset 0 0 0 1px #dceaff;
+}
+.hardware-kpi--stock:before {
+  background: #e9f9ef !important;
+  box-shadow: inset 0 0 0 1px #ceefd9 !important;
+}
+.hardware-kpi--installed:before {
+  background: #f4eaff !important;
+  box-shadow: inset 0 0 0 1px #e6d3ff !important;
+}
+.hardware-kpi--maintenance:before {
+  background: #fff2e7 !important;
+  box-shadow: inset 0 0 0 1px #ffd9c0 !important;
+}
+.hardware-kpi--retired:before {
+  background: #f1f3f5 !important;
+  box-shadow: inset 0 0 0 1px #e3e6ea !important;
+}
+.hardware-kpis strong {
+  margin: 4px 0 3px;
+}
+.hardware-asset-link {
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+}
+.hardware-asset-link > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hardware-thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e6e8ec;
+  border-radius: 7px;
+  background: #f5f7fa;
+  color: #717784;
+}
+.hardware-thumb--raspberry_pi {
+  background: #e9f4ff;
+  color: #2866a9;
+}
+.hardware-thumb--esp32 {
+  background: #f2ecff;
+  color: #6941c6;
+}
+.hardware-thumb--casahost_box {
+  background: #fff2e8;
+  color: #c65016;
+}
+.hardware-thumb--gateway {
+  background: #eaf8ef;
+  color: #16733c;
+}
+.hardware-thumb--relay_module {
+  background: #fff8dd;
+  color: #9a6a00;
+}
+.hardware-thumb--ir_blaster {
+  background: #fcecf3;
+  color: #a53662;
+}
+.hardware-thumb--sensor_module {
+  background: #eef0f4;
+  color: #4b5563;
+}
+.hardware-details {
+  gap: 16px;
+}
+.hardware-detail-hardware-layout {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+.hardware-detail-hardware-layout dl {
+  gap: 5px;
+}
+.hardware-detail-hardware-layout dl div {
+  align-items: baseline;
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.hardware-detail-hardware-layout dt,
+.hardware-detail-hardware-layout dd {
+  font-size: 9px;
+}
+.hardware-detail-hardware-layout dd {
+  max-width: 132px;
+  overflow-wrap: anywhere;
+}
+.hardware-detail-tabs {
+  display: flex;
+  gap: 3px;
+  border-bottom: 1px solid #e6e8ec;
+}
+.hardware-detail-tabs button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: #717784;
+  padding: 8px 7px 7px;
+  font-size: 10px;
+  cursor: pointer;
+}
+.hardware-detail-tabs button[aria-selected="true"] {
+  border-color: #ff5a0a;
+  color: #ff5a0a;
+  font-weight: 700;
+}
+.hardware-dot {
+  float: right;
+  font-size: 10px;
+  font-weight: 700;
+}
+.hardware-dot:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 4px;
+  background: #9aa1ab;
+}
+.hardware-dot--online {
+  color: #18964a;
+}
+.hardware-dot--online:before {
+  background: #20b15a;
+}
+.hardware-tab-state {
+  display: grid;
+  gap: 8px;
+}
+.hardware-tab-state button {
+  justify-self: start;
+  border: 1px solid #ffb08c;
+  border-radius: 6px;
+  background: #fff4ed;
+  color: #d94801;
+  padding: 7px 10px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hardware-status-list {
+  margin-top: 7px !important;
+}
+.hardware-thumb {
+  background-image: url("../assets/images/hardware-inventory-identity-grid.png");
+  background-size: 400% 200%;
+  background-repeat: no-repeat;
+}
+.hardware-thumb svg {
+  display: none;
+}
+.hardware-thumb--gateway {
+  background-position: 100% 0;
+}
+.hardware-thumb--raspberry_pi {
+  background-position: 0 0;
+}
+.hardware-thumb--esp32 {
+  background-position: 33.333% 0;
+}
+.hardware-thumb--casahost_box {
+  background-position: 66.666% 0;
+}
+.hardware-thumb--relay_module {
+  background-position: 0 100%;
+}
+.hardware-thumb--ir_blaster {
+  background-position: 33.333% 100%;
+}
+.hardware-thumb--sensor_module {
+  background-position: 66.666% 100%;
+}
+.hardware-thumb--large {
+  width: 56px;
+  height: 56px;
+  border-radius: 11px;
+}
+.hardware-associated-list,
+.hardware-history-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hardware-associated-list li,
+.hardware-history-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eef0f2;
+  font-size: 11px;
+}
+.hardware-associated-list li span,
+.hardware-history-list li span {
+  color: #717784;
+  text-align: right;
+}
+.hardware-dialog {
+  width: min(560px, calc(100vw - 28px));
+}
+.hardware-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #717784;
+}
+.hardware-state strong {
+  color: #17191d;
+  font-size: 11px;
+}
+.hardware-state span {
+  font-size: 10px;
+}
+
+/* Approved device-inventory composition: the route intentionally uses the reference's
+   compact 200px rail, 58px utility bar, dense cards, and fixed detail rail. */
+.hardware-shell {
+  --ch-sidebar: 140px;
+  background: #ffffff !important;
+}
+.hardware-shell > div {
+  margin-left: 0 !important;
+  grid-template-rows: 58px 1fr 38px !important;
+}
+.hardware-shell > div > main {
+  padding: 4px 20px 24px !important;
+  overflow: auto;
+}
+.hardware-shell > div > footer {
+  display: block;
+}
+.hardware-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 24px 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #e6e8ec;
+}
+.hardware-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #717784;
+  font-size: 10px;
+}
+.hardware-breadcrumb svg {
+  color: #9aa1ab;
+}
+.hardware-breadcrumb strong {
+  color: #17191d;
+  font-weight: 700;
+}
+.hardware-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hardware-global-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 265px;
+  height: 34px;
+  padding: 0 11px;
+  border: 1px solid #e1e4e9;
+  border-radius: 8px;
+  background: #fafbfc;
+  color: #717784;
+}
+.hardware-global-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 10px;
+  color: #17191d;
+}
+.hardware-global-search input::placeholder {
+  color: #8c94a0;
+}
+.hardware-topbar-divider {
+  height: 27px;
+  width: 1px;
+  background: #e6e8ec;
+}
+.hardware-notification {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 30px;
+  border: 0;
+  background: transparent;
+  color: #17191d;
+}
+.hardware-notification b {
+  position: absolute;
+  right: -3px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #ff5a0a;
+  color: #fff;
+  font-size: 8px;
+}
+.hardware-profile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hardware-profile > span {
+  display: grid;
+  gap: 3px;
+}
+.hardware-profile strong {
+  font-size: 10px;
+}
+.hardware-profile small {
+  font-size: 9px;
+  color: #717784;
+}
+.hardware-profile svg {
+  color: #717784;
+}
+.hardware-page {
+  padding: 0 0 24px;
+  max-width: none;
+}
+.hardware-page-header {
+  margin: 0 0 26px;
+  align-items: flex-start;
+}
+.hardware-eyebrow {
+  display: none;
+}
+.hardware-page-header h1 {
+  margin: 0 0 5px;
+  font-size: 24px;
+  line-height: 1.15;
+}
+.hardware-page-header p {
+  font-size: 11px;
+}
+.hardware-primary {
+  margin-top: 15px;
+  padding: 11px 17px;
+  border-radius: 7px;
+}
+.hardware-kpis {
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.hardware-kpis article {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  column-gap: 10px;
+  min-height: 108px;
+  padding: 20px 16px;
+  align-items: start;
+}
+.hardware-kpis article:before {
+  display: none;
+}
+.hardware-kpi-icon {
+  grid-row: 1/4;
+  display: grid !important;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #2469c4;
+  background: #e9f2ff;
+  box-shadow: none !important;
+}
+.hardware-kpi--stock .hardware-kpi-icon {
+  color: #26a36a;
+  background: #e6f8ec;
+}
+.hardware-kpi--installed .hardware-kpi-icon {
+  color: #9145cf;
+  background: #f0e5ff;
+}
+.hardware-kpi--maintenance .hardware-kpi-icon {
+  color: #ed8a27;
+  background: #fff0df;
+}
+.hardware-kpi--retired .hardware-kpi-icon {
+  color: #69727e;
+  background: #f0f2f4;
+}
+.hardware-kpis article > span:not(.hardware-kpi-icon) {
+  grid-column: 2;
+  font-size: 10px;
+  padding-top: 1px;
+}
+.hardware-kpis strong {
+  grid-column: 2;
+  margin: 4px 0 2px;
+  font-size: 25px;
+  line-height: 1;
+}
+.hardware-kpis small {
+  grid-column: 2;
+  font-size: 9px;
+  white-space: nowrap;
+}
+.hardware-table-card {
+  border-radius: 9px;
+}
+.hardware-toolbar {
+  gap: 10px;
+  padding: 11px 10px;
+}
+.hardware-search {
+  flex: 0 0 282px;
+  max-width: none;
+  height: 34px;
+}
+.hardware-toolbar label:not(.hardware-search) {
+  flex: 0 0 168px;
+}
+.hardware-toolbar select {
+  width: 100%;
+  height: 34px;
+  padding: 0 11px;
+}
+.hardware-filter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  margin-left: auto;
+  padding: 0 13px;
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  background: #fff;
+  color: #17191d;
+  font-size: 10px;
+  font-weight: 600;
+}
+.hardware-filter-button:hover {
+  border-color: #ff5a0a;
+  color: #ff5a0a;
+}
+.hardware-table-wrap table {
+  min-width: 1000px;
+}
+.hardware-table-wrap th,
+.hardware-table-wrap td {
+  padding: 13px 11px;
+}
+.hardware-table-wrap th {
+  font-size: 9px;
+}
+.hardware-table-wrap td {
+  font-size: 10px;
+}
+.hardware-asset-link strong {
+  font-size: 10px;
+}
+.hardware-asset-link small {
+  font-size: 9px;
+}
+.hardware-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  background-size: 400% 400%;
+  box-shadow: inset 0 0 0 1px #e6e8ec;
+}
+.hardware-thumb--large {
+  width: 70px;
+  height: 60px;
+  border-radius: 8px;
+}
+.hardware-status {
+  padding: 4px 8px;
+  font-size: 9px;
+}
+.hardware-pagination {
+  min-height: 58px;
+  padding: 10px;
+}
+.hardware-page-controls {
+  gap: 7px !important;
+}
+.hardware-page-controls > button,
+.hardware-page-button-group button {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #e1e4e9;
+  border-radius: 6px;
+  background: #fff;
+  color: #3b424b;
+  font-size: 10px;
+}
+.hardware-page-button-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.hardware-page-button-group i {
+  font-style: normal;
+  color: #717784;
+}
+.hardware-page-controls .is-current {
+  border-color: #ff5a0a;
+  background: #ff5a0a;
+  color: #fff;
+}
+.hardware-page-size {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.hardware-page-size select {
+  height: 32px;
+  padding: 0 25px 0 11px;
+  border: 1px solid #e1e4e9;
+  border-radius: 6px;
+  background: #fff;
+  color: #17191d;
+  font-size: 10px;
+  appearance: none;
+}
+.hardware-page-size svg {
+  position: absolute;
+  right: 9px;
+  pointer-events: none;
+  color: #717784;
+}
+.hardware-detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: transparent !important;
+  pointer-events: none;
+}
+.hardware-detail-drawer {
+  position: fixed;
+  top: 138px;
+  right: 0;
+  bottom: 0;
+  width: min(305px, calc(100vw - 20px));
+  z-index: 70;
+  overflow-y: auto;
+  padding: 16px;
+  border-left: 1px solid #e6e8ec;
+  background: #fff;
+  box-shadow: -8px 0 20px rgba(23, 25, 29, 0.04);
+  outline: 0;
+}
+.hardware-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 15px;
+}
+.hardware-detail-header [data-radix-dialog-close] {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  background: transparent;
+  color: #17191d;
+}
+.hardware-detail-header h2 {
+  margin: 0;
+  font-size: 13px;
+}
+.hardware-detail-header p {
+  margin: 4px 0 0;
+  color: #717784;
+  font-size: 9px;
+}
+.hardware-details {
+  gap: 14px;
+}
+.hardware-detail-status {
+  padding-bottom: 2px;
+}
+.hardware-details section {
+  padding-top: 14px;
+}
+.hardware-details dl div {
+  padding-bottom: 7px;
+}
+.hardware-details dt,
+.hardware-details dd {
+  font-size: 9px;
+}
+.hardware-details h3 {
+  font-size: 11px;
+}
+.hardware-detail-tabs {
+  gap: 10px;
+}
+.hardware-detail-tabs button {
+  padding: 8px 3px 7px;
+  font-size: 9px;
+}
+.hardware-detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.hardware-detail-actions button {
+  font-size: 9px;
+  padding: 8px 7px;
+}
+.hardware-detail-actions button:last-child {
+  grid-column: 1/-1;
+}
+.hardware-associated-overview h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.hardware-view-devices {
+  width: 100%;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid #ffb08c;
+  border-radius: 6px;
+  background: #fff;
+  color: #d94801;
+  font-size: 9px;
+  font-weight: 700;
+}
+.hardware-shell .casahost-sidebar {
+  width: var(--ch-sidebar) !important;
+}
+.hardware-shell .casahost-sidebar > div:first-child {
+  height: 58px;
+  border-bottom: 0;
+  padding: 0 20px;
+}
+.hardware-shell .casahost-sidebar__nav {
+  padding: 27px 10px 0;
+}
+.hardware-shell .casahost-sidebar__nav > div {
+  margin-bottom: 4px;
+}
+.hardware-shell .casahost-sidebar__nav button {
+  height: 34px;
+}
+.hardware-shell .casahost-sidebar__subnav {
+  margin-top: 4px;
+}
+.hardware-shell .casahost-status-card,
+.hardware-shell .casahost-platform-card {
+  padding: 14px;
+  border: 1px solid #e6e8ec;
+  border-radius: 8px;
+  background: #fff;
+}
+.hardware-shell .casahost-status-card > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hardware-shell .casahost-status-card__icon {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  color: #20b15a;
+}
+.hardware-shell .casahost-status-card strong,
+.hardware-shell .casahost-platform-card strong {
+  font-size: 10px;
+}
+.hardware-shell .casahost-status-card p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 7px 0 0;
+  color: #20b15a;
+  font-size: 9px;
+}
+.hardware-shell .casahost-status-card p i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #20b15a;
+}
+.hardware-shell .casahost-platform-card {
+  display: grid;
+  gap: 7px;
+}
+.hardware-shell .casahost-platform-card span {
+  color: #717784;
+  font-size: 9px;
+}
+@media (max-width: 900px) {
+  .hardware-shell > div {
+    margin-left: 0 !important;
+  }
+  .hardware-shell .casahost-sidebar {
+    width: 64px !important;
+  }
+  .hardware-shell > div > main {
+    padding: 12px !important;
+  }
+  .hardware-topbar {
+    padding: 0 12px;
+  }
+  .hardware-topbar-actions {
+    gap: 8px;
+  }
+  .hardware-global-search {
+    width: min(220px, 40vw);
+  }
+  .hardware-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-bottom: 16px;
+  }
+  .hardware-toolbar {
+    flex-wrap: wrap;
+  }
+  .hardware-search {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .hardware-toolbar label:not(.hardware-search) {
+    flex: 1 1 30%;
+  }
+  .hardware-filter-button {
+    margin-left: 0;
+  }
+  .hardware-detail-drawer {
+    top: 58px;
+    width: min(360px, calc(100vw - 64px));
+  }
+}
+@media (max-width: 620px) {
+  .hardware-topbar {
+    height: 50px;
+  }
+  .hardware-shell > div {
+    grid-template-rows: 50px 1fr 0 !important;
+  }
+  .hardware-breadcrumb span,
+  .hardware-breadcrumb svg:nth-of-type(2),
+  .hardware-global-search,
+  .hardware-topbar-divider,
+  .hardware-profile > span,
+  .hardware-profile > svg {
+    display: none;
+  }
+  .hardware-page-header {
+    flex-direction: column;
+  }
+  .hardware-primary {
+    width: 100%;
+    justify-content: center;
+    margin-top: 3px;
+  }
+  .hardware-kpis {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hardware-kpis article {
+    padding: 13px 11px;
+    min-height: 90px;
+  }
+  .hardware-kpi-icon {
+    width: 34px;
+    height: 34px;
+  }
+  .hardware-kpis strong {
+    font-size: 21px;
+  }
+  .hardware-detail-drawer {
+    top: 50px;
+    width: min(100vw, 360px);
+  }
+}
+
+.hardware-filter-button b {
+  display: grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background: #ff5a0a;
+  color: #fff;
+  font-size: 8px;
+}
+.hardware-filter-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e6e8ec;
+  background: #fffaf7;
+  color: #717784;
+  font-size: 9px;
+}
+.hardware-filter-panel button {
+  border: 0;
+  background: transparent;
+  color: #d94801;
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hardware-status-form-row {
+  display: grid;
+  grid-template-columns: minmax(145px, 0.6fr) 1fr;
+  align-items: end;
+  gap: 12px;
+}
+.hardware-status-form-row p {
+  margin: 0 0 10px;
+  color: #717784;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.hardware-lifecycle-guide {
+  display: grid;
+  gap: 6px;
+  align-self: stretch;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #fafbfc;
+}
+.hardware-lifecycle-guide div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 9px;
+}
+.hardware-lifecycle-guide strong {
+  color: #17191d;
+  font-size: 9px;
+}
+.hardware-lifecycle-guide span {
+  color: #717784;
+}
+.hardware-secondary-actions {
+  margin-top: 9px;
+  color: #717784;
+  font-size: 9px;
+}
+.hardware-secondary-actions summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.hardware-secondary-actions button {
+  margin: 8px 8px 0 0;
+  border: 1px solid #dfe2e7;
+  border-radius: 6px;
+  background: #fff;
+  padding: 7px 9px;
+  color: #4b5563;
+  font-size: 9px;
+  cursor: pointer;
+}
+.hardware-secondary-actions button.danger {
+  color: #b42318;
+  border-color: #f4b4ad;
+  background: #fff7f6;
+}
+.hardware-detail-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.hardware-detail-actions .hardware-action-retire {
+  grid-column: 1 / -1;
+  border-color: #ffaaa0;
+  color: #d92d20;
+  background: #fff;
+}
+.hardware-drawer-section {
+  border-top: 1px solid #eef0f2;
+  padding-top: 14px;
+}
+@media (min-width: 1100px) {
+  .hardware-table-wrap table {
+    min-width: 0;
+  }
+}
+@media (max-width: 620px) {
+  .hardware-status-form-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .hardware-lifecycle-guide {
+    margin-top: 4px;
+  }
+  .hardware-status-form-row p {
+    margin: 0;
+  }
+}

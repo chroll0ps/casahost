@@ -1,0 +1,54 @@
+-- V3__owner_auth_and_sessions.sql
+-- Owner Activation PIN, Trusted Devices, Web Login Challenges, and Web Sessions
+
+CREATE TABLE IF NOT EXISTS activation_credentials (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    hashed_pin VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    expires_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    attempts INT NOT NULL DEFAULT 0,
+    max_attempts INT NOT NULL DEFAULT 3,
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    consumed_at TIMESTAMP WITHOUT TIME ZONE
+);
+
+CREATE TABLE IF NOT EXISTS trusted_devices (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    device_name VARCHAR(255) NOT NULL,
+    device_type VARCHAR(50) NOT NULL DEFAULT 'PHONE',
+    credential_fingerprint VARCHAR(255) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    last_active_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    enrolled_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    revoked_at TIMESTAMP WITHOUT TIME ZONE
+);
+
+CREATE TABLE IF NOT EXISTS web_login_challenges (
+    id BIGSERIAL PRIMARY KEY,
+    challenge_id VARCHAR(100) NOT NULL UNIQUE,
+    qr_payload VARCHAR(500) NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
+    user_id BIGINT,
+    trusted_device_id BIGINT,
+    browser_binding_hash VARCHAR(255),
+    expires_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    approved_at TIMESTAMP WITHOUT TIME ZONE,
+    consumed_at TIMESTAMP WITHOUT TIME ZONE
+);
+
+CREATE TABLE IF NOT EXISTS web_sessions (
+    id BIGSERIAL PRIMARY KEY,
+    session_token_hash VARCHAR(255) NOT NULL UNIQUE,
+    user_id BIGINT NOT NULL,
+    token_family VARCHAR(100) NOT NULL,
+    client_ip VARCHAR(100),
+    user_agent VARCHAR(500),
+    status VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    expires_at TIMESTAMP WITHOUT TIME ZONE NOT NULL,
+    created_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    last_seen_at TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    revoked_at TIMESTAMP WITHOUT TIME ZONE
+);

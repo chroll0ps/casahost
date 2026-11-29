@@ -1,0 +1,9 @@
+{
+  "manifest_version": "legacy-validation-v1",
+  "source_schema_version": "28",
+  "validation_mode": "CONTROLLED_VALIDATION_LEGACY",
+  "review_status": "PENDING_REVIEW",
+  "created_at_utc": "2026-09-15T00:00:00Z",
+  "entries": [],
+  "content_sha256": "ae974cf6c7d0eef2d561139f8f75e25bef8647196562263162c4d70e08770c7a"
+}

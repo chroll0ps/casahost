@@ -1,0 +1,42 @@
+{
+  "phase": "M10-R3.4A.2",
+  "secrets_exposed": false,
+  "spring_datasource": {
+    "host": "aws-0-eu-central-1.pooler.supabase.com",
+    "port": 5432,
+    "database": "postgres",
+    "ssl_mode": "require",
+    "username_format": "postgres.<supabase-project-ref>",
+    "credential_source": "Spring property placeholder; effective runtime secret not observable"
+  },
+  "ml_datasource": {
+    "host": null,
+    "port": null,
+    "database": null,
+    "ssl_mode": null,
+    "username_format": null,
+    "credential_source": "CASAHOST_ML_DATABASE_URL absent from current process environment"
+  },
+  "parity": {
+    "host": "NOT_COMPARABLE",
+    "port": "NOT_COMPARABLE",
+    "database": "NOT_COMPARABLE",
+    "username": "NOT_COMPARABLE",
+    "ssl": "NOT_COMPARABLE",
+    "password": "NOT_COMPARABLE"
+  },
+  "read_only_smoke": {
+    "connected": false,
+    "database": null,
+    "schema": null,
+    "flyway": null,
+    "transaction_read_only": null,
+    "failure_category": "authentication"
+  },
+  "segmentation": {
+    "command_unchanged": true,
+    "subgroups_generated": 0,
+    "approved_scopes": 0,
+    "manifest_status": "PENDING_REVIEW"
+  }
+}

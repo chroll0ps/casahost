@@ -1,0 +1,23 @@
+{
+  "title": "CASAHOST Generative Intelligence",
+  "uid": "casahost-ml-generative",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "tags": ["casahost", "generative", "r15"],
+  "panels": [
+    {"type": "timeseries", "title": "Conversation turns", "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6}, "targets": [{"expr": "sum(rate(assistant_conversation_turns_total[5m]))", "legendFormat": "turns/s"}]},
+    {"type": "timeseries", "title": "Intent distribution", "gridPos": {"x": 8, "y": 0, "w": 8, "h": 6}, "targets": [{"expr": "sum by (intent) (rate(assistant_intents_total[5m]))", "legendFormat": "{{intent}}"}]},
+    {"type": "timeseries", "title": "Tool calls and failures", "gridPos": {"x": 16, "y": 0, "w": 8, "h": 6}, "targets": [{"expr": "sum by (tool_name) (rate(assistant_tool_calls_total[5m]))", "legendFormat": "calls {{tool_name}}"}, {"expr": "sum by (tool_name) (rate(assistant_tool_failures_total[5m]))", "legendFormat": "failures {{tool_name}}"}]},
+    {"type": "stat", "title": "Grounded answers", "gridPos": {"x": 0, "y": 6, "w": 6, "h": 5}, "targets": [{"expr": "sum(increase(assistant_grounded_answers_total[24h]))", "legendFormat": "grounded"}]},
+    {"type": "stat", "title": "Home-state hallucinations", "gridPos": {"x": 6, "y": 6, "w": 6, "h": 5}, "targets": [{"expr": "sum(increase(assistant_home_state_hallucinations_total[24h]))", "legendFormat": "hallucinations"}]},
+    {"type": "stat", "title": "Authorization denials", "gridPos": {"x": 12, "y": 6, "w": 6, "h": 5}, "targets": [{"expr": "sum(increase(assistant_authorization_denials_total[24h]))", "legendFormat": "denials"}]},
+    {"type": "stat", "title": "Blocked high-risk actions", "gridPos": {"x": 18, "y": 6, "w": 6, "h": 5}, "targets": [{"expr": "sum(increase(assistant_blocked_high_risk_actions_total[24h]))", "legendFormat": "blocked"}]},
+    {"type": "timeseries", "title": "Provider latency", "gridPos": {"x": 0, "y": 11, "w": 8, "h": 6}, "targets": [{"expr": "histogram_quantile(0.95, sum by (le, provider) (rate(llm_request_duration_seconds_bucket[10m])))", "legendFormat": "p95 {{provider}}"}]},
+    {"type": "timeseries", "title": "Provider errors and rate limits", "gridPos": {"x": 8, "y": 11, "w": 8, "h": 6}, "targets": [{"expr": "sum by (provider, status) (rate(llm_provider_errors_total[10m]))", "legendFormat": "errors {{provider}} {{status}}"}, {"expr": "sum by (provider) (rate(llm_rate_limits_total[10m]))", "legendFormat": "rate limits {{provider}}"}]},
+    {"type": "timeseries", "title": "Token usage", "gridPos": {"x": 16, "y": 11, "w": 8, "h": 6}, "targets": [{"expr": "sum by (provider) (rate(llm_input_tokens_total[10m]))", "legendFormat": "input {{provider}}"}, {"expr": "sum by (provider) (rate(llm_output_tokens_total[10m]))", "legendFormat": "output {{provider}}"}]},
+    {"type": "timeseries", "title": "Explanation and clarification rate", "gridPos": {"x": 0, "y": 17, "w": 8, "h": 6}, "targets": [{"expr": "sum(rate(assistant_explanation_requests_total[10m]))", "legendFormat": "explanations"}, {"expr": "sum(rate(assistant_clarifications_total[10m]))", "legendFormat": "clarifications"}]},
+    {"type": "timeseries", "title": "Semantic resolution outcomes", "gridPos": {"x": 8, "y": 17, "w": 8, "h": 6}, "targets": [{"expr": "sum by (status) (rate(assistant_semantic_resolutions_total[10m]))", "legendFormat": "{{status}}"}]},
+    {"type": "timeseries", "title": "Workflow partial completion", "gridPos": {"x": 16, "y": 17, "w": 8, "h": 6}, "targets": [{"expr": "sum(rate(assistant_workflows_partially_completed_total[10m]))", "legendFormat": "partial"}, {"expr": "sum(rate(assistant_workflows_failed_total[10m]))", "legendFormat": "failed"}]}
+  ]
+}

@@ -1,0 +1,6 @@
+import type { HTMLAttributes, ReactNode } from 'react';
+
+export interface CardProps extends HTMLAttributes<HTMLElement> { readonly children: ReactNode; readonly padded?: boolean }
+export function Card({ children, padded = true, className = '', ...props }: CardProps) { return <section className={`rounded-[var(--ch-radius-card)] border border-[var(--ch-border)] bg-white shadow-[var(--ch-shadow-card)] ${padded ? 'p-4' : ''} ${className}`} {...props}>{children}</section>; }
+export interface PanelProps extends HTMLAttributes<HTMLDivElement> { readonly title?: string; readonly description?: string; readonly children: ReactNode; readonly actions?: ReactNode }
+export function Panel({ title, description, children, actions, className = '', ...props }: PanelProps) { return <div className={`overflow-hidden rounded-[var(--ch-radius-card)] border border-[var(--ch-border)] bg-white ${className}`} {...props}>{title && <div className="flex items-start justify-between border-b border-[var(--ch-border)] px-4 py-3"><div><h3 className="text-xs font-semibold text-[var(--ch-text)]">{title}</h3>{description && <p className="mt-0.5 text-[10px] text-[var(--ch-text-secondary)]">{description}</p>}</div>{actions}</div>}<div className="p-4">{children}</div></div>; }

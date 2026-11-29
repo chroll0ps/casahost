@@ -1,0 +1,107 @@
+services:
+  casahost-ml-api:
+    build: .
+    expose:
+      - "8000"
+    environment:
+      CASAHOST_ML_SERVICE_ENV: ${CASAHOST_ML_SERVICE_ENV:-development}
+      CASAHOST_ML_SERVICE_TOKEN: ${CASAHOST_ML_SERVICE_TOKEN:?set CASAHOST_ML_SERVICE_TOKEN in the private deployment environment}
+      CASAHOST_ML_MODEL_ROOT: /app/models
+      CASAHOST_ML_RECOMMENDATION_ROOT: /app/models
+      CASAHOST_ML_MODEL_CACHE_MAX_SIZE: ${CASAHOST_ML_MODEL_CACHE_MAX_SIZE:-32}
+      CASAHOST_ML_MAX_CONCURRENT_REQUESTS: ${CASAHOST_ML_MAX_CONCURRENT_REQUESTS:-16}
+      CASAHOST_ML_INFERENCE_TIMEOUT_SECONDS: ${CASAHOST_ML_INFERENCE_TIMEOUT_SECONDS:-10}
+      CASAHOST_ML_LOG_LEVEL: ${CASAHOST_ML_LOG_LEVEL:-INFO}
+      # Hosted-provider settings are deliberately forwarded from the private
+      # deployment environment.  Compose must not silently replace them with
+      # a deterministic provider or bake credentials into the image.
+      CASAHOST_LLM_PROVIDER: ${CASAHOST_LLM_PROVIDER:-hosted_openai_compatible}
+      CASAHOST_LLM_BASE_URL: ${CASAHOST_LLM_BASE_URL:-}
+      CASAHOST_LLM_MODEL: ${CASAHOST_LLM_MODEL:-}
+      CASAHOST_LLM_API_KEY: ${CASAHOST_LLM_API_KEY:-}
+      CASAHOST_LLM_TIMEOUT_SECONDS: ${CASAHOST_LLM_TIMEOUT_SECONDS:-20}
+      CASAHOST_LLM_MAX_RETRIES: ${CASAHOST_LLM_MAX_RETRIES:-1}
+      CASAHOST_LLM_CIRCUIT_FAILURE_THRESHOLD: ${CASAHOST_LLM_CIRCUIT_FAILURE_THRESHOLD:-3}
+      CASAHOST_LLM_CIRCUIT_OPEN_SECONDS: ${CASAHOST_LLM_CIRCUIT_OPEN_SECONDS:-30}
+      CASAHOST_LLM_MAX_GRAPH_STEPS: ${CASAHOST_LLM_MAX_GRAPH_STEPS:-8}
+      CASAHOST_LLM_MAX_PROVIDER_CALLS: ${CASAHOST_LLM_MAX_PROVIDER_CALLS:-2}
+      CASAHOST_LLM_MAX_OUTPUT_TOKENS: ${CASAHOST_LLM_MAX_OUTPUT_TOKENS:-512}
+      CASAHOST_ML_MLFLOW_TRACKING_URI: ${CASAHOST_ML_MLFLOW_TRACKING_URI:-file:/app/mlruns}
+      OTEL_SERVICE_NAME: ${OTEL_SERVICE_NAME:-casahost-ml}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://otel-collector:4318/v1/traces}
+      OTEL_RESOURCE_ATTRIBUTES: ${OTEL_RESOURCE_ATTRIBUTES:-service.namespace=casahost}
+    volumes:
+      - ${CASAHOST_ML_MODEL_ROOT:-./models}:/app/models:ro
+    networks:
+      - casahost_ml_private
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.55.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    expose:
+      - "9090"
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./observability/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/prometheus/rules:/etc/prometheus/rules:ro
+      - prometheus_data:/prometheus
+    secrets:
+      - casahost_ml_metrics_token
+      - casahost_spring_metrics_token
+    networks:
+      - casahost_ml_private
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    expose:
+      - "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    networks:
+      - casahost_ml_private
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.113.0
+    command: ["--config=/etc/otelcol-contrib/config.yml"]
+    expose:
+      - "4317"
+      - "4318"
+    ports:
+      - "127.0.0.1:4317:4317"
+      - "127.0.0.1:4318:4318"
+    volumes:
+      - ./observability/otel-collector/otel-collector.yml:/etc/otelcol-contrib/config.yml:ro
+    networks:
+      - casahost_ml_private
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  grafana_data:
+
+networks:
+  casahost_ml_private:
+    driver: bridge
+
+secrets:
+  casahost_ml_metrics_token:
+    file: ${CASAHOST_ML_METRICS_TOKEN_FILE:-./secrets/casahost_ml_metrics_token}
+  casahost_spring_metrics_token:
+    file: ${CASAHOST_SPRING_METRICS_TOKEN_FILE:-./secrets/casahost_spring_metrics_token}

@@ -1,0 +1,9 @@
+{
+  "manifest_version": "owner-behavior-validation-v1",
+  "source_schema_version": "28",
+  "validation_mode": "OWNER_BEHAVIOR_VALIDATION",
+  "review_status": "PENDING_REVIEW",
+  "created_at_utc": "2026-09-15T00:00:00Z",
+  "entries": [],
+  "content_sha256": "10a678868b5ba60ca22aee70382f31ad763842624a56250e30c078b4044ac42b"
+}

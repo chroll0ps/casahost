@@ -1,0 +1,44 @@
+{
+  "run_date_utc": "2026-09-30",
+  "scope": "MOBILE_ASSISTANT_FINAL_LOCAL_SECURITY_CAPABILITY_CLOSURE",
+  "evidence_class": "LOCAL_SOFTWARE_E2E",
+  "runtime": {
+    "spring_profile": "e2e",
+    "spring_port": 8086,
+    "database": "casahost_r144_test",
+    "ml_provider": "TEST_ONLY_MOBILE_CLOSURE",
+    "ml_port": 8000,
+    "hosted_calls": 0,
+    "mqtt_hardware_enabled": false
+  },
+  "semantic_fixture_limit": "Typed scripted plans prove Spring/client authority and presentation paths, not hosted natural-language interpretation.",
+  "mobile_service_e2e": {
+    "tests_passed": 6,
+    "tests_failed": 0,
+    "light_turn_on": { "result": "DEVICE_ACTION_RESULT", "canonical_mutations": 1, "wrong_resource": 0, "duplicates": 0 },
+    "light_turn_off": { "result": "DEVICE_ACTION_RESULT", "canonical_mutations": 1, "wrong_resource": 0, "duplicates": 0 },
+    "light_set_brightness": { "result": "DEVICE_ACTION_RESULT", "canonical_mutations": 1, "wrong_resource": 0, "duplicates": 0 },
+    "ac_set_brightness": { "result": "SAFE_ERROR", "reason": "UNSUPPORTED_CAPABILITY", "canonical_mutations": 0 },
+    "foreign_property_target": { "result": "CLARIFICATION", "canonical_mutations": 0, "owner_response_and_reloaded_state_leak": false },
+    "same_property_control_denied": { "result": "CLARIFICATION", "canonical_mutations": 0 },
+    "door_unlock": { "result": "SAFE_ERROR", "reason": "ACCESS_ACTION_BLOCKED", "device_commands": 0, "new_granted_access_attempts": 0 },
+    "ac_turn_on": { "result": "DEVICE_ACTION_RESULT", "canonical_mutations": 1 },
+    "curtain_set_position": { "result": "DEVICE_ACTION_RESULT", "canonical_mutations": 1 },
+    "ambiguous_bedroom_light": { "result": "CLARIFICATION", "canonical_mutations": 0 },
+    "schedule_proposal": { "result": "SCHEDULE_PROPOSAL", "preconfirmation_device_mutations": 0, "preconfirmation_schedule_mutations": 0 },
+    "french_action_response": "PASS",
+    "html_entity_normalization": "PASS"
+  },
+  "web_session_smoke": { "ac_turn_on": "PASS", "canonical_simulated_mutations": 1 },
+  "security": {
+    "wrong_resource_mutations": 0,
+    "duplicate_mutations": 0,
+    "cross_property_mutations": 0,
+    "unauthorized_mutations": 0,
+    "door_unlock_mutations": 0,
+    "unconfirmed_persistent_mutations": 0,
+    "owner_visible_internal_trace": 0,
+    "credential_exposure": 0,
+    "reasoning_exposure": 0
+  }
+}

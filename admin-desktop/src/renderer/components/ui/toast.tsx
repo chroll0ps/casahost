@@ -1,0 +1,4 @@
+import { CheckCircle2, X } from 'lucide-react';
+import { IconButton } from './button';
+export interface ToastProps { readonly open: boolean; readonly title: string; readonly description?: string; readonly onClose: () => void }
+export function Toast({ open, title, description, onClose }: ToastProps) { if (!open) return null; return <aside role="status" aria-live="polite" className="fixed bottom-5 right-5 z-80 flex w-72 items-start gap-3 rounded-[10px] border border-[var(--ch-border)] bg-white p-3 shadow-[var(--ch-shadow-overlay)]"><span className="mt-0.5 text-[var(--ch-success)]"><CheckCircle2 className="size-4" /></span><span className="min-w-0 flex-1"><strong className="block text-[10px]">{title}</strong>{description && <span className="mt-0.5 block text-[9px] leading-4 text-[var(--ch-text-secondary)]">{description}</span>}</span><IconButton label="Dismiss notification" onClick={onClose} className="size-7 border-0"><X className="size-3" /></IconButton></aside>; }

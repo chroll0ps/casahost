@@ -1,0 +1,124 @@
+.global-admin-shell { min-width: 0; min-height: 100dvh; background: #ffffff; }
+.global-admin-shell__content { min-width: 0; min-height: 100dvh; margin-left: var(--ch-sidebar); transition: margin-left 180ms ease; background: #ffffff; }
+.global-admin-shell--collapsed .global-admin-shell__content { margin-left: 64px; }
+
+/* Topbar and footer layout for tall fixed left sidebar */
+.global-admin-shell__content > header,
+.global-admin-shell__content > footer,
+.global-admin-shell__content > div > header,
+.global-admin-shell__content > div > footer,
+.global-admin-shell__content .dashboard-topbar,
+.global-admin-shell__content .simulator-topbar,
+.global-admin-shell__content .hardware-topbar,
+.global-admin-shell__content .dashboard-footer {
+  margin-left: 0;
+  width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+  transition: margin-left 180ms ease, width 180ms ease;
+  background-color: #ffffff !important;
+}
+
+.global-admin-shell--collapsed .global-admin-shell__content > header,
+.global-admin-shell--collapsed .global-admin-shell__content > footer,
+.global-admin-shell--collapsed .global-admin-shell__content > div > header,
+.global-admin-shell--collapsed .global-admin-shell__content > div > footer,
+.global-admin-shell--collapsed .global-admin-shell__content .dashboard-topbar,
+.global-admin-shell--collapsed .global-admin-shell__content .simulator-topbar,
+.global-admin-shell--collapsed .global-admin-shell__content .hardware-topbar,
+.global-admin-shell--collapsed .global-admin-shell__content .dashboard-footer {
+  margin-left: 0;
+  width: 100%;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Legacy pages keep their page-specific topbars and contextual rails, while the one
+   shared route shell owns primary navigation. Their duplicate rails are bypassed. */
+.global-admin-shell__content .dashboard-sidebar,
+.global-admin-shell__content .dashboard-mobile-menu,
+.global-admin-shell__content .dashboard-nav-scrim,
+.global-admin-shell__content .housings-sidebar { display: none !important; }
+
+.global-admin-shell__content .executive-dashboard,
+.global-admin-shell__content .housings-portfolio {
+  height: calc(100vh - var(--ch-topbar) - 38px) !important;
+  min-height: 0 !important;
+}
+
+.global-admin-shell__content .executive-dashboard {
+  grid-template-columns: minmax(0, 1fr) 204px;
+}
+.global-admin-shell__content .executive-dashboard > .dashboard-topbar,
+.global-admin-shell__content .executive-dashboard > .simulator-topbar,
+.global-admin-shell__content .executive-dashboard > .dashboard-footer { grid-column: 1 / 3; }
+.global-admin-shell__content .dashboard-main,
+.global-admin-shell__content .portfolio-main,
+.global-admin-shell__content .property-details-main,
+.global-admin-shell__content .room-workspace,
+.global-admin-shell__content .simulator-main { grid-column: 1; }
+.global-admin-shell__content .dashboard-context,
+.global-admin-shell__content .portfolio-context,
+.global-admin-shell__content .property-context,
+.global-admin-shell__content .room-summary { grid-column: 2; }
+
+.global-admin-shell__content .property-onboarding {
+  /* The onboarding route is hosted directly by GlobalAdminShell (unlike
+     AdminShell pages, which own their own workspace grid). Keep the root
+     viewport-sized so its shared footer anchors to the same bottom edge, but
+     keep the form itself content-sized rather than stretching its grid row. */
+  display: flex !important;
+  flex-direction: column;
+  height: auto !important;
+  min-height: 100dvh !important;
+  overflow: visible;
+  background: var(--color-casahost-canvas);
+}
+.global-admin-shell__content .property-onboarding > .dashboard-topbar,
+.global-admin-shell__content .property-onboarding > .onboarding-main {
+  flex: 0 0 auto;
+}
+.global-admin-shell__content .property-onboarding > .dashboard-topbar {
+  flex: 0 0 var(--ch-topbar);
+}
+.global-admin-shell__content .property-onboarding > .property-onboarding-footer {
+  flex: 0 0 38px;
+  grid-column: auto;
+  grid-row: auto;
+  margin-top: auto;
+}
+.global-admin-shell__content .plan-tier-main { grid-column: 1 !important; }
+
+.global-admin-shell__content .casahost-admin-shell__workspace { margin-left: 0 !important; }
+.global-admin-shell__content .permission-simulator-page { grid-template-columns: minmax(0, 1fr) !important; }
+.global-admin-shell__content .permission-simulator-page > .simulator-topbar,
+.global-admin-shell__content .permission-simulator-page > .dashboard-footer { grid-column: 1 !important; }
+
+@media (max-width: 900px) {
+  .global-admin-shell__content,
+  .global-admin-shell--collapsed .global-admin-shell__content { margin-left: 0; }
+  .global-admin-shell__content header,
+  .global-admin-shell__content footer,
+  .global-admin-shell__content .dashboard-topbar,
+  .global-admin-shell__content .simulator-topbar,
+  .global-admin-shell__content .dashboard-footer,
+  .global-admin-shell--collapsed .global-admin-shell__content header,
+  .global-admin-shell--collapsed .global-admin-shell__content footer,
+  .global-admin-shell--collapsed .global-admin-shell__content .dashboard-topbar,
+  .global-admin-shell--collapsed .global-admin-shell__content .simulator-topbar,
+  .global-admin-shell--collapsed .global-admin-shell__content .dashboard-footer {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .global-admin-shell__content .executive-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .global-admin-shell__content .executive-dashboard > .dashboard-topbar,
+  .global-admin-shell__content .executive-dashboard > .simulator-topbar,
+  .global-admin-shell__content .executive-dashboard > .dashboard-footer,
+  .global-admin-shell__content .dashboard-main,
+  .global-admin-shell__content .portfolio-main,
+  .global-admin-shell__content .property-details-main,
+  .global-admin-shell__content .room-workspace,
+  .global-admin-shell__content .simulator-main { grid-column: 1; }
+}

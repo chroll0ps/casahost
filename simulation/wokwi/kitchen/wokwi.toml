@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+firmware = "build/kitchen.ino.bin"
+elf = "build/kitchen.ino.elf"
+rfc2217ServerPort = 4000
